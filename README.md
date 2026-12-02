@@ -60,9 +60,9 @@ O modelo só pode aprender com informações que **existiriam no momento da prev
   (só 1 de 46 preditores tem equivalência direta)
 
 **Fase 06 — painel de demonstração** (branch `feat/dashboard`)
-- ✅ Painel Streamlit que **é a própria apresentação**: 19 slides interativos (problema, dados,
-  validação, vazamento, indicadores, divisão, modelos, métricas, resultados, ética, Brasil e
-  demonstração ao vivo), cada um com mensagem-chave e glossário dos termos técnicos
+- ✅ Painel Streamlit que **é a própria apresentação**: 12 slides interativos para ~15 min
+  (problema, dados, vazamento, modelo, resultados, ética/Brasil e demonstração ao vivo), cada um com
+  mensagem-chave e glossário, mais um Apêndice com 10 slides detalhados para as perguntas
 - ✅ Modelo principal v2 (semana 4) exportado como JSON simples, sem pickle, e verificado:
   reproduz exatamente as previsões da Fase 05
 - ✅ Explicação por fator conceitual (os indicadores são correlacionados) e ações sugeridas

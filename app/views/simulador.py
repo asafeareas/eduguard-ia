@@ -7,10 +7,8 @@ from app.slides import footer, glossary, header
 
 cohort, model = get_cohort(), get_model()
 header("simulador", "Demonstração: simulador \"e se?\"",
-       "E se este estudante tivesse entregado a avaliação e acessado o curso toda semana? Mexa nos controles e "
-       "veja o risco mudar na hora.")
-st.caption("Simulação aproximada para fins didáticos: o modelo mede **associação**, não causa. Mudar o "
-           "comportamento não garante o resultado, mas mostra o que o modelo considera importante.")
+       "E se o estudante tivesse entregado a avaliação e acessado o curso toda semana? Veja o risco mudar.")
+st.caption("Simulação didática: o modelo mede associação, não causa.")
 
 ordered = cohort.sort_values("p", ascending=False)
 keys = ordered["key"].tolist()
@@ -80,9 +78,6 @@ with out:
     ).properties(height=380), use_container_width=True)
 
 glossary({
-    "Simulação contrafactual (\"e se?\")": "alterar uma ou mais características de um caso e recalcular a "
-                                            "previsão, mantendo todo o resto igual.",
-    "Associação × causa": "o modelo aprendeu que quem entrega avaliações cancela menos; isso não prova que a "
-                          "entrega, sozinha, impede o cancelamento.",
+    "Simulação \"e se?\" (contrafactual)": "mudar uma característica e recalcular a previsão, mantendo o resto.",
 })
 footer("simulador")

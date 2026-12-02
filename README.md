@@ -60,8 +60,9 @@ O modelo só pode aprender com informações que **existiriam no momento da prev
   (só 1 de 46 preditores tem equivalência direta)
 
 **Fase 06 — painel de demonstração** (branch `feat/dashboard`)
-- ✅ Painel Streamlit com 5 páginas: visão geral, painel da turma, ficha do estudante,
-  simulador "e se?" e desempenho/ética
+- ✅ Painel Streamlit que **é a própria apresentação**: 19 slides interativos (problema, dados,
+  validação, vazamento, indicadores, divisão, modelos, métricas, resultados, ética, Brasil e
+  demonstração ao vivo), cada um com mensagem-chave e glossário dos termos técnicos
 - ✅ Modelo principal v2 (semana 4) exportado como JSON simples, sem pickle, e verificado:
   reproduz exatamente as previsões da Fase 05
 - ✅ Explicação por fator conceitual (os indicadores são correlacionados) e ações sugeridas
@@ -98,7 +99,7 @@ eduguard-ia/
 │   ├── interim/        # intermediários (não versionados): cliques semanais, snapshots por corte
 │   ├── processed/      # conjuntos de modelagem (Parquet não versionado; manifestos versionados)
 │   └── external/       # dados de contexto (ex.: indicadores INEP)
-├── app/                # painel Streamlit (Fase 06): common.py + views/ (uma página por arquivo)
+├── app/                # painel-apresentação (Fase 06): slides.py (ordem e layout), common.py, views/ (1 slide por arquivo)
 ├── docs/               # documentação do projeto
 ├── notebooks/          # 01 OULAD EDA · 02 UCI EDA · 03 viabilidade temporal e vazamento
 ├── reports/modeling/   # resultados da Fase 04 / v1 (JSON/CSV/PNG versionados; joblib/parquet não)

@@ -1,4 +1,4 @@
-"""EduGuard IA — painel de demonstração.
+"""EduGuard IA — apresentação interativa (cada página é um slide).
 
     streamlit run streamlit_app.py
 """
@@ -9,15 +9,14 @@ from pathlib import Path
 
 import streamlit as st
 
-HERE = Path(__file__).parent / "app"
+from app.slides import PAGES
 
-st.set_page_config(page_title="EduGuard IA", page_icon="🎓", layout="wide")
+HERE = Path(__file__).parent / "app" / "views"
 
-pages = [
-    st.Page(HERE / "views" / "overview.py", title="Visão geral", icon="🏠", default=True),
-    st.Page(HERE / "views" / "turma.py", title="Painel da turma", icon="📊"),
-    st.Page(HERE / "views" / "aluno.py", title="Ficha do estudante", icon="🧑‍🎓"),
-    st.Page(HERE / "views" / "simulador.py", title="Simulador \"e se?\"", icon="🎛️"),
-    st.Page(HERE / "views" / "desempenho.py", title="Desempenho e ética", icon="⚖️"),
-]
-st.navigation(pages).run()
+st.set_page_config(page_title="EduGuard IA", page_icon="🎓", layout="wide", initial_sidebar_state="collapsed")
+
+sections: dict[str, list] = {}
+for i, (section, stem, title, icon) in enumerate(PAGES):
+    sections.setdefault(section, []).append(
+        st.Page(HERE / f"{stem}.py", title=f"{i + 1}. {title}", icon=icon, default=i == 0))
+st.navigation(sections, position="top").run()

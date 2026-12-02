@@ -1,6 +1,8 @@
-# Painel de demonstração (Fase 06)
+# Painel-apresentação (Fase 06)
 
-Painel Streamlit que mostra o modelo principal da Fase 05 em funcionamento:
+O painel **é a própria apresentação**: 19 "slides" interativos que contam o projeto do problema à
+demonstração ao vivo. Cada slide tem uma mensagem-chave, um glossário dos termos técnicos e botões
+◀ anterior / próximo ▶. O modelo mostrado é o principal da Fase 05:
 **regressão logística v2, corte na semana 4, alvo = cancelamento do módulo**
 (PR-AUC 0,304 [0,289–0,321] contra prevalência 0,181).
 
@@ -32,15 +34,32 @@ python -m pytest tests/test_phase06.py -q
 **Plano B no dia:** rodar localmente (comando acima). Vale abrir o painel uma vez antes da
 apresentação para aquecer o cache.
 
-## Páginas
+## Slides
 
-| Página | Conteúdo |
-|---|---|
-| Visão geral | Problema, como funciona (6 etapas), números principais |
-| Painel da turma | Filtros por módulo/oferta, distribuição do risco, taxa real por faixa, slider de capacidade da equipe, lista priorizada (clique abre a ficha) e exportação CSV |
-| Ficha do estudante | Probabilidade, faixa, efeito de cada fator em p.p., ações sugeridas, indicadores detalhados, desfecho real (histórico) |
-| Simulador "e se?" | Volume de acesso, semanas ativas, dias sem acesso e entrega da 1ª avaliação → risco recalculado ao vivo |
-| Desempenho e ética | Métricas, PR-AUC por semana vs. regras simples, atributos sensíveis, subestimação para estudantes com deficiência, LGPD, limitações |
+| # | Parte | Slide | Interação |
+|---|---|---|---|
+| 1 | Introdução | EduGuard IA (capa e roteiro) | — |
+| 2 | Introdução | O problema | escolher a semana e ver quantos cancelamentos ainda estão no futuro |
+| 3 | Introdução | Nossa proposta | — |
+| 4 | Os dados | Onde buscamos dados (9 fontes) | filtrar por compatibilidade |
+| 5 | Os dados | O dataset OULAD | escolher tabela; gráfico de resultados |
+| 6 | Os dados | Validação dos dados | abas por tipo de verificação |
+| 7 | Os dados | O que os dados revelam (EDA) | escolher grupos e semanas no gráfico de cliques |
+| 8 | Como construímos | Vazamento de dados | mover o dia da previsão na linha do tempo |
+| 9 | Como construímos | Indicadores (features) | explorar os 7 fatores e a força de cada sinal por semana |
+| 10 | Como construímos | Treino e teste | passar o mouse nas partes da divisão |
+| 11 | Como construímos | Modelos comparados | slider da curva logística (pontos → probabilidade) |
+| 12 | Resultados | Como medimos | mover o limite de alerta: matriz de confusão e curva precisão × recall ao vivo |
+| 13 | Resultados | Resultados | escolher modelos; calibração com tooltip |
+| 14 | Resultados | Equidade e ética | — |
+| 15 | Resultados | E no Brasil? | — |
+| 16 | Demonstração | Painel da turma | filtros, capacidade da equipe, lista clicável |
+| 17 | Demonstração | Ficha do estudante | escolher estudante; detalhar fatores |
+| 18 | Demonstração | Simulador "e se?" | controles de comportamento |
+| 19 | Encerramento | Conclusão e referências | — |
+
+Nomes da equipe e da disciplina na capa: preencher `PRESENTERS` e `COURSE` em `app/slides.py`
+(vazios ficam ocultos). A ordem dos slides também é definida lá (`PAGES`).
 
 ## Decisões técnicas
 
@@ -61,20 +80,22 @@ apresentação para aquecer o cache.
 - **Minimização.** A coorte exportada não contém sexo, deficiência nem IMD; a página de ética
   mostra apenas a auditoria agregada.
 
-## Roteiro da demonstração (5 min)
+## Roteiro da apresentação (~15 min)
 
-1. **Visão geral (1 min):** "A evasão é percebida tarde. Usamos só o que existe até a semana 4."
-   Mostrar os números: entre os 10% sinalizados, 39% cancelam, contra 18% na turma (2,2× o acaso).
-2. **Painel da turma (1,5 min):** filtrar um módulo (ex.: DDD). Mostrar que a taxa real cresce de
-   baixo para alto. Mover o slider de capacidade de 10% para 20% e comentar o trade-off entre
-   precisão e alcance.
-3. **Ficha do estudante (1 min):** clicar no primeiro da lista. Ler os 2–3 fatores que mais pesaram
-   e as ações sugeridas.
-4. **Simulador (1 min):** "E se esse estudante tivesse entregado a 1ª avaliação e acessado o curso
-   todas as semanas?" Ligar a entrega, subir as semanas ativas para 4 e zerar os dias sem acesso.
-   O risco cai de alto para moderado.
-5. **Ética (30 s):** atributos sensíveis fora do modelo, subestimação para estudantes com
-   deficiência (com mitigação), LGPD, validação brasileira pendente e trabalhos futuros.
+Basta avançar com o botão **próximo ▶** no fim de cada slide (ou usar o menu superior).
+O balão azul de cada slide é a frase a dizer; o quadro amarelo explica os termos técnicos.
+
+- **Slides 1–3 (2 min):** problema e proposta. No slide 2, alternar semana 2/4/6 mostra a janela de intervenção.
+- **Slides 4–7 (3 min):** de onde vieram os dados e como foram validados. No slide 7, comparar
+  "Aprovado" com "Cancelou".
+- **Slides 8–11 (4 min):** vazamento (mover o corte), indicadores, divisão 2013 → 2014 e modelos
+  (mover o slider da curva em S).
+- **Slides 12–15 (3 min):** no slide 12, mover o limite de alerta e mostrar a troca entre
+  precisão e recall; depois resultados, ética e Brasil.
+- **Slides 16–18 (3 min), ao vivo:** na turma, mover a capacidade para 20%; clicar no primeiro
+  estudante; na ficha, ler os fatores; no simulador, ligar a entrega da 1ª avaliação, subir as
+  semanas ativas para 4 e zerar os dias sem acesso (o risco cai de alto para moderado).
+- **Slide 19:** conclusão e perguntas.
 
 Perguntas prováveis:
 - *"Por que não um modelo mais complexo?"* O gradient boosting não superou a regressão logística

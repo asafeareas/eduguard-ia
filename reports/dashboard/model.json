@@ -1,0 +1,684 @@
+{
+ "intercept": -0.8655558198714803,
+ "terms": [
+  {
+   "name": "num__eng_total_clicks",
+   "source": "eng_total_clicks",
+   "kind": "num",
+   "median": 238.0,
+   "mean": 374.6985179957657,
+   "scale": 448.37052710272326,
+   "coef": -0.027904494248842105,
+   "train_mean": -8.879903791031527e-16
+  },
+  {
+   "name": "num__eng_any_activity",
+   "source": "eng_any_activity",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.9618913196894848,
+   "scale": 0.1914586346851615,
+   "coef": -0.016119265004687473,
+   "train_mean": -2.3331685521104552e-15
+  },
+  {
+   "name": "num__eng_active_days",
+   "source": "eng_active_days",
+   "kind": "num",
+   "median": 13.0,
+   "mean": 14.967819336626675,
+   "scale": 10.399586488228604,
+   "coef": 0.0008903411118680909,
+   "train_mean": -5.448162896283337e-16
+  },
+  {
+   "name": "num__eng_clicks_per_active_day",
+   "source": "eng_clicks_per_active_day",
+   "kind": "num",
+   "median": 18.0,
+   "mean": 20.77820745933818,
+   "scale": 14.485183841011734,
+   "coef": 0.081376951888728,
+   "train_mean": -1.0720037732904952e-15
+  },
+  {
+   "name": "num__eng_clicks_per_elapsed_day",
+   "source": "eng_clicks_per_elapsed_day",
+   "kind": "num",
+   "median": 6.785714285714286,
+   "mean": 10.461372114124408,
+   "scale": 12.484361084184727,
+   "coef": -0.012693009394330006,
+   "train_mean": -5.457408225634485e-16
+  },
+  {
+   "name": "num__eng_clicks_pre_start",
+   "source": "eng_clicks_pre_start",
+   "kind": "num",
+   "median": 31.0,
+   "mean": 81.78009880028229,
+   "scale": 141.3305106921203,
+   "coef": -0.057132445108132535,
+   "train_mean": 1.801131188051378e-15
+  },
+  {
+   "name": "num__eng_active_days_pre_start",
+   "source": "eng_active_days_pre_start",
+   "kind": "num",
+   "median": 3.0,
+   "mean": 3.7776993648553283,
+   "scale": 3.8741470980621955,
+   "coef": 0.04187264963294444,
+   "train_mean": 4.8078063133432235e-15
+  },
+  {
+   "name": "num__eng_active_weeks",
+   "source": "eng_active_weeks",
+   "kind": "num",
+   "median": 4.0,
+   "mean": 3.2529287226534933,
+   "scale": 1.1606797055300004,
+   "coef": -0.009901875881282732,
+   "train_mean": -3.1171176359136963e-15
+  },
+  {
+   "name": "num__eng_inactive_weeks",
+   "source": "eng_inactive_weeks",
+   "kind": "num",
+   "median": 0.0,
+   "mean": 0.7470712773465067,
+   "scale": 1.1606797055300004,
+   "coef": 0.009901875881282732,
+   "train_mean": 3.1171176359136963e-15
+  },
+  {
+   "name": "num__eng_active_weeks_ratio",
+   "source": "eng_active_weeks_ratio",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.8132321806633733,
+   "scale": 0.2901699263825001,
+   "coef": -0.009901875881282732,
+   "train_mean": -3.1171176359136963e-15
+  },
+  {
+   "name": "num__eng_days_since_last_activity",
+   "source": "eng_days_since_last_activity",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 4.459703599153141,
+   "scale": 7.499741189395288,
+   "coef": 0.03719120319768138,
+   "train_mean": 3.2631311594628456e-16
+  },
+  {
+   "name": "num__eng_first_activity_day",
+   "source": "eng_first_activity_day",
+   "kind": "num",
+   "median": -10.0,
+   "mean": -7.351305575158786,
+   "scale": 10.925878459057984,
+   "coef": -0.026395035853415752,
+   "train_mean": -2.3885543429437312e-15
+  },
+  {
+   "name": "num__eng_distinct_sites",
+   "source": "eng_distinct_sites",
+   "kind": "num",
+   "median": 25.0,
+   "mean": 32.1453775582216,
+   "scale": 24.892951507153146,
+   "coef": -0.030990976358773778,
+   "train_mean": 9.986209303219756e-16
+  },
+  {
+   "name": "num__eng_distinct_activity_types",
+   "source": "eng_distinct_activity_types",
+   "kind": "num",
+   "median": 8.0,
+   "mean": 7.161326746647847,
+   "scale": 2.6111049834894264,
+   "coef": 0.10665998269296753,
+   "train_mean": -5.756267414422784e-15
+  },
+  {
+   "name": "num__eng_activity_type_entropy",
+   "source": "eng_activity_type_entropy",
+   "kind": "num",
+   "median": 2.1740419454812465,
+   "mean": 2.019727603164099,
+   "scale": 0.6303667948393191,
+   "coef": -0.020312186163359426,
+   "train_mean": -2.809718270012896e-16
+  },
+  {
+   "name": "num__eng_clicks_last_14_days",
+   "source": "eng_clicks_last_14_days",
+   "kind": "num",
+   "median": 94.0,
+   "mean": 154.42159491884263,
+   "scale": 191.5205868107466,
+   "coef": -0.008262066739503837,
+   "train_mean": 3.458379979319295e-16
+  },
+  {
+   "name": "num__eng_active_days_last_14_days",
+   "source": "eng_active_days_last_14_days",
+   "kind": "num",
+   "median": 5.0,
+   "mean": 5.871700776287932,
+   "scale": 4.017962070040019,
+   "coef": -0.01189914456242867,
+   "train_mean": 2.2082234104471005e-16
+  },
+  {
+   "name": "num__eng_weekly_clicks_std",
+   "source": "eng_weekly_clicks_std",
+   "kind": "num",
+   "median": 29.03769102390891,
+   "mean": 40.7357067385542,
+   "scale": 45.968518498880606,
+   "coef": 0.05470685259432526,
+   "train_mean": 7.410366525691412e-17
+  },
+  {
+   "name": "num__eng_weekly_clicks_cv",
+   "source": "eng_weekly_clicks_cv",
+   "kind": "num",
+   "median": 0.6658174317735285,
+   "mean": 0.7371342025961851,
+   "scale": 0.44674022636175215,
+   "coef": 0.02416324677915384,
+   "train_mean": 4.995611859569512e-17
+  },
+  {
+   "name": "num__eng_weekly_trend_slope",
+   "source": "eng_weekly_trend_slope",
+   "kind": "num",
+   "median": 0.0,
+   "mean": 0.27120677487649963,
+   "scale": 34.82425238471228,
+   "coef": 0.000528732355057482,
+   "train_mean": -1.1433651798415602e-16
+  },
+  {
+   "name": "num__eng_last_week_change",
+   "source": "eng_last_week_change",
+   "kind": "num",
+   "median": -7.0,
+   "mean": -23.233733239237825,
+   "scale": 91.1163393048756,
+   "coef": -0.0075287332276294345,
+   "train_mean": 2.79067915956943e-16
+  },
+  {
+   "name": "num__eng_clicks_pct_in_presentation",
+   "source": "eng_clicks_pct_in_presentation",
+   "kind": "num",
+   "median": 0.49972722313147844,
+   "mean": 0.5001511383819154,
+   "scale": 0.2874644254140878,
+   "coef": -0.10885442016575689,
+   "train_mean": 1.818979374714018e-16
+  },
+  {
+   "name": "num__eng_clicks_week_01",
+   "source": "eng_clicks_week_01",
+   "kind": "num",
+   "median": 38.0,
+   "mean": 72.20028228652082,
+   "scale": 115.10025993717636,
+   "coef": -0.005126791901709941,
+   "train_mean": -3.0073959475802407e-16
+  },
+  {
+   "name": "num__eng_clicks_week_02",
+   "source": "eng_clicks_week_02",
+   "kind": "num",
+   "median": 33.0,
+   "mean": 66.29654199011998,
+   "scale": 97.71625418747755,
+   "coef": -0.02317469308197464,
+   "train_mean": -1.4377584044517624e-15
+  },
+  {
+   "name": "num__eng_clicks_week_03",
+   "source": "eng_clicks_week_03",
+   "kind": "num",
+   "median": 49.0,
+   "mean": 88.82766407904023,
+   "scale": 113.77840053705586,
+   "coef": -0.003939083581255627,
+   "train_mean": 1.5091824912018183e-15
+  },
+  {
+   "name": "num__eng_clicks_week_04",
+   "source": "eng_clicks_week_04",
+   "kind": "num",
+   "median": 30.0,
+   "mean": 65.5939308398024,
+   "scale": 97.70177481272417,
+   "coef": -0.011608522393127528,
+   "train_mean": 1.2007959121669124e-15
+  },
+  {
+   "name": "num__asm_n_due",
+   "source": "asm_n_due",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.9219477769936486,
+   "scale": 0.5140011616403273,
+   "coef": 0.010743351723166311,
+   "train_mean": 9.412121360662702e-15
+  },
+  {
+   "name": "num__asm_n_submitted",
+   "source": "asm_n_submitted",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.8959774170783346,
+   "scale": 0.6806463942144965,
+   "coef": -0.04888981447764444,
+   "train_mean": 1.0038923350571049e-14
+  },
+  {
+   "name": "num__asm_n_due_submitted",
+   "source": "asm_n_due_submitted",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.8019760056457305,
+   "scale": 0.5540856571361787,
+   "coef": -0.04662756328547321,
+   "train_mean": 3.15682554197439e-15
+  },
+  {
+   "name": "num__asm_n_missing",
+   "source": "asm_n_missing",
+   "kind": "num",
+   "median": 0.0,
+   "mean": 0.11997177134791814,
+   "scale": 0.35641593820952644,
+   "coef": 0.08798079981168995,
+   "train_mean": 9.499137146911729e-15
+  },
+  {
+   "name": "num__asm_missed_weight",
+   "source": "asm_missed_weight",
+   "kind": "num",
+   "median": 0.0,
+   "mean": 0.923288637967537,
+   "scale": 2.8236714233333235,
+   "coef": 0.07013760256514365,
+   "train_mean": -3.623369933112919e-15
+  },
+  {
+   "name": "num__asm_n_on_time",
+   "source": "asm_n_on_time",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.7641496118560339,
+   "scale": 0.6309914235774442,
+   "coef": -0.11372996523546643,
+   "train_mean": 2.7949727532003022e-15
+  },
+  {
+   "name": "num__asm_n_late",
+   "source": "asm_n_late",
+   "kind": "num",
+   "median": 0.0,
+   "mean": 0.13182780522230064,
+   "scale": 0.3440948216466395,
+   "coef": 0.1118469512128829,
+   "train_mean": 2.9270085923744953e-16
+  },
+  {
+   "name": "num__asm_first_due_passed",
+   "source": "asm_first_due_passed",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.8395201129146084,
+   "scale": 0.367050531843303,
+   "coef": 0.2160355642541906,
+   "train_mean": 2.327754549922622e-14
+  },
+  {
+   "name": "num__asm_first_submitted",
+   "source": "asm_first_submitted",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.7424135497529993,
+   "scale": 0.4373050089996114,
+   "coef": 0.10860681654681408,
+   "train_mean": -1.1801427865994325e-14
+  },
+  {
+   "name": "num__ctx_module_length",
+   "source": "ctx_module_length",
+   "kind": "num",
+   "median": 261.0,
+   "mean": 256.8167960479887,
+   "scale": 12.488731413462824,
+   "coef": 0.030693195862426043,
+   "train_mean": -5.957141782138661e-15
+  },
+  {
+   "name": "num__ctx_n_planned_assessments",
+   "source": "ctx_n_planned_assessments",
+   "kind": "num",
+   "median": 11.0,
+   "mean": 9.855187014820043,
+   "scale": 2.898261272187835,
+   "coef": -0.11264388014599887,
+   "train_mean": 8.027876176099366e-15
+  },
+  {
+   "name": "num__adm_highest_education",
+   "source": "adm_highest_education",
+   "kind": "num",
+   "median": 2.0,
+   "mean": 1.7267466478475653,
+   "scale": 0.7403084968196415,
+   "coef": -0.14042791281093367,
+   "train_mean": 4.884667907355735e-16
+  },
+  {
+   "name": "num__adm_age_band",
+   "source": "adm_age_band",
+   "kind": "num",
+   "median": 0.0,
+   "mean": 0.31249117854622444,
+   "scale": 0.47760643667719943,
+   "coef": 0.008334746667831548,
+   "train_mean": -4.160711609011596e-16
+  },
+  {
+   "name": "num__adm_num_prev_attempts",
+   "source": "adm_num_prev_attempts",
+   "kind": "num",
+   "median": 0.0,
+   "mean": 0.16386732533521525,
+   "scale": 0.4744346314489603,
+   "coef": 0.006442048304811165,
+   "train_mean": 2.8279738779689767e-16
+  },
+  {
+   "name": "num__adm_registration_lead_days",
+   "source": "adm_registration_lead_days",
+   "kind": "num",
+   "median": 53.0,
+   "mean": 67.68877911079746,
+   "scale": 46.30736311134486,
+   "coef": 0.06421326600198299,
+   "train_mean": 3.287576437069271e-17
+  },
+  {
+   "name": "num_ind__asm_submission_rate",
+   "source": "asm_submission_rate",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 0.8964008468595625,
+   "scale": 0.30007249690838944,
+   "coef": -0.12792453134474419,
+   "train_mean": -2.743684680376052e-15
+  },
+  {
+   "name": "num_ind__asm_mean_days_before_deadline",
+   "source": "asm_mean_days_before_deadline",
+   "kind": "num",
+   "median": 1.0,
+   "mean": 9.636873676781933,
+   "scale": 31.230104297993268,
+   "coef": -0.021674156029340103,
+   "train_mean": 9.823319136092325e-15
+  },
+  {
+   "name": "num_ind__missingindicator_asm_submission_rate",
+   "source": "asm_submission_rate",
+   "kind": "indicator",
+   "mean": 0.17417078334509528,
+   "scale": 0.3792562742711729,
+   "coef": -0.0586675643320328,
+   "train_mean": 4.3724453212026346e-15
+  },
+  {
+   "name": "num_ind__missingindicator_asm_mean_days_before_deadline",
+   "source": "asm_mean_days_before_deadline",
+   "kind": "indicator",
+   "mean": 0.2676076217360621,
+   "scale": 0.44271185044544586,
+   "coef": -0.047963642817232706,
+   "train_mean": -6.091512458725263e-15
+  },
+  {
+   "name": "cat__ctx_code_module_AAA",
+   "source": "ctx_code_module",
+   "kind": "cat",
+   "category": "AAA",
+   "coef": -0.14367738048139228,
+   "train_mean": 0.03203952011291461
+  },
+  {
+   "name": "cat__ctx_code_module_BBB",
+   "source": "ctx_code_module",
+   "kind": "cat",
+   "category": "BBB",
+   "coef": -0.30975029792572384,
+   "train_mean": 0.27904022582921667
+  },
+  {
+   "name": "cat__ctx_code_module_DDD",
+   "source": "ctx_code_module",
+   "kind": "cat",
+   "category": "DDD",
+   "coef": -0.05168191312351008,
+   "train_mean": 0.23754410726887792
+  },
+  {
+   "name": "cat__ctx_code_module_EEE",
+   "source": "ctx_code_module",
+   "kind": "cat",
+   "category": "EEE",
+   "coef": 0.004696352795864034,
+   "train_mean": 0.08270995059985886
+  },
+  {
+   "name": "cat__ctx_code_module_FFF",
+   "source": "ctx_code_module",
+   "kind": "cat",
+   "category": "FFF",
+   "coef": -0.14224595934519985,
+   "train_mean": 0.29089625970359917
+  },
+  {
+   "name": "cat__ctx_code_module_GGG",
+   "source": "ctx_code_module",
+   "kind": "cat",
+   "category": "GGG",
+   "coef": -0.2228966217915161,
+   "train_mean": 0.07776993648553282
+  },
+  {
+   "name": "cat__ctx_presentation_start_B",
+   "source": "ctx_presentation_start",
+   "kind": "cat",
+   "category": "B",
+   "coef": -0.31670268274915253,
+   "train_mean": 0.3448129851799577
+  },
+  {
+   "name": "cat__ctx_presentation_start_J",
+   "source": "ctx_presentation_start",
+   "kind": "cat",
+   "category": "J",
+   "coef": -0.5488531371223022,
+   "train_mean": 0.6551870148200424
+  },
+  {
+   "name": "cat__adm_region_East Anglian Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "East Anglian Region",
+   "coef": -0.10025008542989827,
+   "train_mean": 0.10966831333803811
+  },
+  {
+   "name": "cat__adm_region_East Midlands Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "East Midlands Region",
+   "coef": -0.05805918738824027,
+   "train_mean": 0.06873676781933663
+  },
+  {
+   "name": "cat__adm_region_Ireland",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "Ireland",
+   "coef": -0.06623741065252706,
+   "train_mean": 0.040931545518701484
+  },
+  {
+   "name": "cat__adm_region_London Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "London Region",
+   "coef": -0.031871264469352734,
+   "train_mean": 0.09202540578687368
+  },
+  {
+   "name": "cat__adm_region_North Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "North Region",
+   "coef": -0.0055641624771389205,
+   "train_mean": 0.0529287226534933
+  },
+  {
+   "name": "cat__adm_region_North Western Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "North Western Region",
+   "coef": -0.09555516959036274,
+   "train_mean": 0.08285109386026818
+  },
+  {
+   "name": "cat__adm_region_Scotland",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "Scotland",
+   "coef": -0.062280947572629364,
+   "train_mean": 0.10063514467184193
+  },
+  {
+   "name": "cat__adm_region_South East Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "South East Region",
+   "coef": -0.1332965074424482,
+   "train_mean": 0.06619618913196895
+  },
+  {
+   "name": "cat__adm_region_South Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "South Region",
+   "coef": -0.12213111847062298,
+   "train_mean": 0.10021171489061398
+  },
+  {
+   "name": "cat__adm_region_South West Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "South West Region",
+   "coef": -0.07001621035715756,
+   "train_mean": 0.07791107974594214
+  },
+  {
+   "name": "cat__adm_region_Wales",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "Wales",
+   "coef": -0.06576160067670563,
+   "train_mean": 0.07071277346506705
+  },
+  {
+   "name": "cat__adm_region_West Midlands Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "West Midlands Region",
+   "coef": 0.02728927780921953,
+   "train_mean": 0.07833450952717008
+  },
+  {
+   "name": "cat__adm_region_Yorkshire Region",
+   "source": "adm_region",
+   "kind": "cat",
+   "category": "Yorkshire Region",
+   "coef": -0.08182143315361175,
+   "train_mean": 0.05885673959068455
+  }
+ ],
+ "predictors": [
+  "eng_total_clicks",
+  "eng_any_activity",
+  "eng_active_days",
+  "eng_clicks_per_active_day",
+  "eng_clicks_per_elapsed_day",
+  "eng_clicks_pre_start",
+  "eng_active_days_pre_start",
+  "eng_active_weeks",
+  "eng_inactive_weeks",
+  "eng_active_weeks_ratio",
+  "eng_days_since_last_activity",
+  "eng_first_activity_day",
+  "eng_distinct_sites",
+  "eng_distinct_activity_types",
+  "eng_activity_type_entropy",
+  "eng_clicks_last_14_days",
+  "eng_active_days_last_14_days",
+  "eng_weekly_clicks_std",
+  "eng_weekly_clicks_cv",
+  "eng_weekly_trend_slope",
+  "eng_last_week_change",
+  "eng_clicks_pct_in_presentation",
+  "eng_clicks_week_01",
+  "eng_clicks_week_02",
+  "eng_clicks_week_03",
+  "eng_clicks_week_04",
+  "asm_n_due",
+  "asm_n_submitted",
+  "asm_n_due_submitted",
+  "asm_submission_rate",
+  "asm_n_missing",
+  "asm_missed_weight",
+  "asm_n_on_time",
+  "asm_n_late",
+  "asm_mean_days_before_deadline",
+  "asm_first_due_passed",
+  "asm_first_submitted",
+  "ctx_code_module",
+  "ctx_presentation_start",
+  "ctx_module_length",
+  "ctx_n_planned_assessments",
+  "adm_region",
+  "adm_highest_education",
+  "adm_age_band",
+  "adm_num_prev_attempts",
+  "adm_registration_lead_days"
+ ],
+ "bands": {
+  "low_upper": 0.17402964008468597,
+  "high_lower": 0.34805928016937193
+ },
+ "alert_threshold": 0.21108171941322215,
+ "train_prevalence": 0.17402964008468597,
+ "info": {
+  "model_version": "phase05-v2",
+  "week": 4,
+  "target": "target_withdrawn",
+  "estimator": "logistic_regression",
+  "dataset": "oulad_week_04",
+  "dataset_sha256": "02ca35661b28a6542092f2d5a68bca148d4fb1a1ca9d836051735437f5a4e4d1",
+  "source_commit": "e3ded2828ce30c05733facca7a81f2306bffc9b8"
+ }
+}

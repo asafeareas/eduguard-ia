@@ -78,3 +78,7 @@ desktop.ini
 *.swp
 *.tmp
 *.log
+
+# --- Phase 06 dashboard: small exported artefacts ARE versioned ---
+# (pseudonymous OULAD test cohort + plain-JSON model; no sklearn pickle)
+!reports/dashboard/*.parquet

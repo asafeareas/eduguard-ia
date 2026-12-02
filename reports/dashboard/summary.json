@@ -1,0 +1,210 @@
+{
+ "model": {
+  "name": "Regressão logística (v2, sem sexo/deficiência/IMD)",
+  "week": 4,
+  "target": "target_withdrawn",
+  "n_test": 14185,
+  "prevalence": 0.18089531194924216,
+  "pr_auc": 0.30411446338701065,
+  "pr_auc_ci95": [
+   0.2891248521198764,
+   0.32077213996472587
+  ],
+  "roc_auc": 0.6648954057498613,
+  "brier": 0.14044029856107815,
+  "ece": 0.02042950209883289,
+  "top_10pct": {
+   "fraction": 0.1,
+   "group_size": 1419,
+   "positives_in_group": 554,
+   "positives_total": 2566,
+   "recall": 0.21590023382696805,
+   "precision": 0.390415785764623
+  },
+  "top_20pct": {
+   "fraction": 0.2,
+   "group_size": 2837,
+   "positives_in_group": 948,
+   "positives_total": 2566,
+   "recall": 0.36944660950896335,
+   "precision": 0.3341557983785689
+  },
+  "best_baseline": "baseline_module_rate",
+  "best_baseline_pr_auc": 0.2130369284837128
+ },
+ "bands_test": {
+  "low": {
+   "n": 6682,
+   "observed_rate": 0.11044597425920383
+  },
+  "moderate": {
+   "n": 6209,
+   "observed_rate": 0.21178933805765823
+  },
+  "high": {
+   "n": 1294,
+   "observed_rate": 0.3964451313755796
+  }
+ },
+ "by_week": [
+  {
+   "week": 2,
+   "model": "baseline_prevalence",
+   "prevalence": 0.1943,
+   "pr_auc": 0.1943,
+   "ci_low": 0.1882,
+   "ci_high": 0.2007,
+   "roc_auc": 0.5
+  },
+  {
+   "week": 2,
+   "model": "baseline_module_rate",
+   "prevalence": 0.1943,
+   "pr_auc": 0.2272,
+   "ci_low": 0.2184,
+   "ci_high": 0.2372,
+   "roc_auc": 0.5781
+  },
+  {
+   "week": 2,
+   "model": "baseline_inactivity_rule",
+   "prevalence": 0.1943,
+   "pr_auc": 0.203,
+   "ci_low": 0.1957,
+   "ci_high": 0.2109,
+   "roc_auc": 0.5262
+  },
+  {
+   "week": 2,
+   "model": "logistic_regression",
+   "prevalence": 0.1943,
+   "pr_auc": 0.2674,
+   "ci_low": 0.2549,
+   "ci_high": 0.2808,
+   "roc_auc": 0.6241
+  },
+  {
+   "week": 2,
+   "model": "gradient_boosting",
+   "prevalence": 0.1943,
+   "pr_auc": 0.2498,
+   "ci_low": 0.2392,
+   "ci_high": 0.2638,
+   "roc_auc": 0.5993
+  },
+  {
+   "week": 4,
+   "model": "baseline_prevalence",
+   "prevalence": 0.1809,
+   "pr_auc": 0.1809,
+   "ci_low": 0.1744,
+   "ci_high": 0.1876,
+   "roc_auc": 0.5
+  },
+  {
+   "week": 4,
+   "model": "baseline_module_rate",
+   "prevalence": 0.1809,
+   "pr_auc": 0.213,
+   "ci_low": 0.2038,
+   "ci_high": 0.2228,
+   "roc_auc": 0.5787
+  },
+  {
+   "week": 4,
+   "model": "baseline_inactivity_rule",
+   "prevalence": 0.1809,
+   "pr_auc": 0.1952,
+   "ci_low": 0.1877,
+   "ci_high": 0.2028,
+   "roc_auc": 0.5438
+  },
+  {
+   "week": 4,
+   "model": "logistic_regression",
+   "prevalence": 0.1809,
+   "pr_auc": 0.3041,
+   "ci_low": 0.2891,
+   "ci_high": 0.3208,
+   "roc_auc": 0.6649
+  },
+  {
+   "week": 4,
+   "model": "gradient_boosting",
+   "prevalence": 0.1809,
+   "pr_auc": 0.2846,
+   "ci_low": 0.2697,
+   "ci_high": 0.301,
+   "roc_auc": 0.6508
+  },
+  {
+   "week": 6,
+   "model": "baseline_prevalence",
+   "prevalence": 0.1665,
+   "pr_auc": 0.1665,
+   "ci_low": 0.1602,
+   "ci_high": 0.1731,
+   "roc_auc": 0.5
+  },
+  {
+   "week": 6,
+   "model": "baseline_module_rate",
+   "prevalence": 0.1665,
+   "pr_auc": 0.1981,
+   "ci_low": 0.1889,
+   "ci_high": 0.2077,
+   "roc_auc": 0.5806
+  },
+  {
+   "week": 6,
+   "model": "baseline_inactivity_rule",
+   "prevalence": 0.1665,
+   "pr_auc": 0.1832,
+   "ci_low": 0.175,
+   "ci_high": 0.1921,
+   "roc_auc": 0.5505
+  },
+  {
+   "week": 6,
+   "model": "logistic_regression",
+   "prevalence": 0.1665,
+   "pr_auc": 0.2626,
+   "ci_low": 0.2493,
+   "ci_high": 0.2764,
+   "roc_auc": 0.663
+  },
+  {
+   "week": 6,
+   "model": "gradient_boosting",
+   "prevalence": 0.1665,
+   "pr_auc": 0.2665,
+   "ci_low": 0.2537,
+   "ci_high": 0.2831,
+   "roc_auc": 0.6541
+  }
+ ],
+ "disability_gap": [
+  {
+   "level": "N",
+   "n_records": 12884,
+   "observed_rate": 0.17347097174790438,
+   "mean_predicted": 0.2006103455213535,
+   "gap": 0.027139373773449132,
+   "gap_ci95": [
+    0.02100883122537323,
+    0.03385647391878827
+   ]
+  },
+  {
+   "level": "Y",
+   "n_records": 1301,
+   "observed_rate": 0.2544196771714066,
+   "mean_predicted": 0.20548379776113712,
+   "gap": -0.0489358794102695,
+   "gap_ci95": [
+    -0.07153972997148682,
+    -0.02685066417369917
+   ]
+  }
+ ]
+}

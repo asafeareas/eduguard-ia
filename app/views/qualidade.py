@@ -27,7 +27,7 @@ CHECKS = {
                                "não foi usada como sinal."),
     ],
     "4. Testes automatizados": [
-        ("166 testes (pytest)", "incluem: nenhum dado posterior ao corte, nenhum estudante em treino e teste ao "
+        ("170 testes (pytest)", "incluem: nenhum dado posterior ao corte, nenhum estudante em treino e teste ao "
                                 "mesmo tempo, resultados idênticos ao rodar de novo."),
         ("Embaralhar o teste não muda nada", "prova de que as respostas do teste nunca influenciaram o "
                                              "aprendizado."),

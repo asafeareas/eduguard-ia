@@ -6,10 +6,8 @@ from app.slides import footer, glossary, header
 
 cohort, model = get_cohort(), get_model()
 header("turma", "Demonstração: o painel da turma",
-       "É assim que a equipe pedagógica veria a turma na semana 4: quem priorizar, quantos dá para acompanhar e "
-       "por quê.")
-st.caption("Dados: matrículas de 2014 que o modelo nunca viu no treino (IDs pseudônimos do OULAD). Como já sabemos "
-           "o que aconteceu com elas, dá para conferir se os alertas acertaram.")
+       "Assim a equipe veria a turma na semana 4: quem priorizar e quantos dá para acompanhar.")
+st.caption("Turmas de 2014, nunca vistas no treino. Como já sabemos o desfecho, dá para conferir os alertas.")
 
 with st.expander("🔧 Filtrar disciplinas e ofertas", expanded=False):
     f1, f2 = st.columns([3, 1])
@@ -31,9 +29,7 @@ with left:
     for col, b, icon in zip(k, ("high", "moderate", "low"), ("🔴", "🟡", "🟢")):
         col.metric(f"{icon} {BAND_LABELS[b]}", f"{counts.get(b, 0):,}".replace(",", "."),
                    pct(counts.get(b, 0) / len(df)), delta_color="off", delta_arrow="off")
-    st.markdown(f"**{len(df):,}".replace(",", ".") + "** matrículas. As faixas usam limites fixos: "
-                f"abaixo de {pct(model.bands['low_upper'], 0)} = baixo; a partir de "
-                f"{pct(model.bands['high_lower'], 0)} = alto (o dobro da média).")
+    st.caption(f"Alto = risco a partir de {pct(model.bands['high_lower'], 0)} (o dobro da média).")
 with right:
     obs = (df.groupby("band")["withdrew"].agg(["mean", "size"]).reindex(["low", "moderate", "high"]).dropna()
            .reset_index().assign(faixa=lambda d: d["band"].map(BAND_LABELS)))
@@ -73,7 +69,7 @@ show["Faixa"] = show["Faixa"].map(BAND_LABELS)
 event = st.dataframe(
     show, hide_index=True, use_container_width=True, on_select="rerun", selection_mode="single-row",
     column_config={"Risco": st.column_config.ProgressColumn("Risco", format="percent", min_value=0, max_value=1)},
-    height=300,
+    height=250,
 )
 if event.selection.rows:
     st.session_state["student_key"] = show.iloc[event.selection.rows[0]]["Estudante · oferta"]
@@ -82,8 +78,6 @@ st.download_button("⬇️ Baixar lista (CSV)", show.to_csv(index=False).encode(
                    file_name=f"eduguard_lista_{cap}pct.csv", mime="text/csv")
 
 glossary({
-    "Faixa de risco": "agrupamento da probabilidade em baixo/moderado/alto para facilitar a leitura.",
-    "Precisão e recall": "dos acompanhados, quantos cancelariam; dos que cancelariam, quantos foram acompanhados.",
-    "Fator de proteção": "característica do estudante que reduz o risco estimado (ex.: entregou as avaliações).",
+    "Precisão / recall": "dos acompanhados, quantos cancelariam / dos que cancelariam, quantos foram acompanhados.",
 })
 footer("turma")

@@ -116,6 +116,13 @@ def test_submitting_first_assessment_lowers_risk_on_average(model, cohort):
 from app.slides import PAGES, STEMS  # noqa: E402
 
 
+def test_main_talk_is_short_and_appendix_is_separate():
+    from app.slides import EXTRA, MAIN
+    assert MAIN[0] == "capa" and MAIN[-1] == "conclusao"
+    assert len(MAIN) <= 12, "main talk must fit ~15 minutes"
+    assert not set(MAIN) & set(EXTRA)
+
+
 def test_every_slide_has_a_file_and_no_orphan_pages():
     views = {f.stem for f in (ROOT / "app" / "views").glob("*.py") if f.stem != "__init__"}
     assert len(STEMS) == len(set(STEMS))

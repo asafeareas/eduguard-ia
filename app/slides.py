@@ -12,29 +12,37 @@ import streamlit as st
 PRESENTERS: list[str] = []
 COURSE = ""  # e.g. "Disciplina X — Universidade Y" (leave empty to hide)
 
-# (section, file stem, title, icon)
+APPENDIX = "Apêndice"
+
+# (section, file stem, title, icon). Main talk (~15 min) first; the appendix holds the detailed
+# slides for questions and is reachable from the top menu, outside the prev/next sequence.
 PAGES: list[tuple[str, str, str, str]] = [
     ("Introdução", "capa", "EduGuard IA", "🎓"),
-    ("Introdução", "problema", "O problema", "❗"),
-    ("Introdução", "proposta", "Nossa proposta", "🎯"),
-    ("Os dados", "fontes", "Onde buscamos dados", "🔎"),
-    ("Os dados", "oulad", "O dataset OULAD", "🗂️"),
-    ("Os dados", "qualidade", "Validação dos dados", "✅"),
+    ("Introdução", "problema", "Problema e proposta", "❗"),
+    ("Os dados", "dados", "Os dados", "🗂️"),
     ("Os dados", "exploracao", "O que os dados revelam", "📈"),
-    ("Como construímos", "vazamento", "Vazamento de dados", "🚰"),
-    ("Como construímos", "features", "Indicadores (features)", "🧮"),
-    ("Como construímos", "divisao", "Treino e teste", "✂️"),
-    ("Como construímos", "modelos", "Modelos comparados", "🤖"),
-    ("Resultados", "metricas", "Como medimos", "📏"),
-    ("Resultados", "resultados", "Resultados", "🏆"),
-    ("Resultados", "etica", "Equidade e ética", "⚖️"),
-    ("Resultados", "brasil", "E no Brasil?", "🌎"),
+    ("O modelo", "vazamento", "Sem olhar o futuro", "🚰"),
+    ("O modelo", "construcao", "Como construímos", "🤖"),
+    ("O modelo", "resultados", "Resultados", "🏆"),
+    ("O modelo", "responsabilidade", "Ética e Brasil", "⚖️"),
     ("Demonstração", "turma", "Painel da turma", "📊"),
     ("Demonstração", "aluno", "Ficha do estudante", "🧑‍🎓"),
     ("Demonstração", "simulador", "Simulador \"e se?\"", "🎛️"),
     ("Encerramento", "conclusao", "Conclusão", "🏁"),
+    (APPENDIX, "fontes", "Fontes de dados avaliadas", "🔎"),
+    (APPENDIX, "oulad", "Tabelas do OULAD", "🧾"),
+    (APPENDIX, "qualidade", "Validação dos dados", "✅"),
+    (APPENDIX, "features", "Os 46 indicadores", "🧮"),
+    (APPENDIX, "divisao", "Divisão treino/teste", "✂️"),
+    (APPENDIX, "modelos", "Modelos e curva logística", "📐"),
+    (APPENDIX, "metricas", "Métricas e limite de alerta", "📏"),
+    (APPENDIX, "resultados_detalhe", "Resultados em detalhe", "📊"),
+    (APPENDIX, "etica", "Equidade em detalhe", "⚖️"),
+    (APPENDIX, "brasil", "Validação brasileira", "🌎"),
 ]
 STEMS = [p[1] for p in PAGES]
+MAIN = [p[1] for p in PAGES if p[0] != APPENDIX]
+EXTRA = [p[1] for p in PAGES if p[0] == APPENDIX]
 
 CSS = """
 <style>
@@ -67,8 +75,12 @@ def header(stem: str, title: str | None = None, message: str | None = None) -> N
     st.markdown(CSS, unsafe_allow_html=True)
     i = STEMS.index(stem)
     section, _, default_title, icon = PAGES[i]
-    sec_no = list(dict.fromkeys(p[0] for p in PAGES)).index(section) + 1
-    st.markdown(f"<div class='eg-kicker'>Parte {sec_no} · {section}</div>", unsafe_allow_html=True)
+    if section == APPENDIX:
+        kicker = "Apêndice · material de apoio para perguntas"
+    else:
+        sec_no = list(dict.fromkeys(p[0] for p in PAGES if p[0] != APPENDIX)).index(section) + 1
+        kicker = f"Parte {sec_no} · {section}"
+    st.markdown(f"<div class='eg-kicker'>{kicker}</div>", unsafe_allow_html=True)
     st.title(f"{icon} {title or default_title}")
     if message:
         st.markdown(f"<div class='eg-key'>💬 {message}</div>", unsafe_allow_html=True)
@@ -95,14 +107,19 @@ def glossary(terms: dict[str, str]) -> None:
 
 
 def footer(stem: str) -> None:
-    """Progress + previous/next buttons (the talk can be driven only with these)."""
-    i = STEMS.index(stem)
+    """Progress + previous/next buttons. The main talk and the appendix are separate sequences."""
+    track = MAIN if stem in MAIN else EXTRA
+    title = {p[1]: p[2] for p in PAGES}
+    i = track.index(stem)
     st.divider()
     a, b, c = st.columns([1, 3, 1])
-    if i > 0 and a.button(f"◀ {PAGES[i - 1][2]}", use_container_width=True, key="nav_prev"):
-        st.switch_page(page_path(STEMS[i - 1]))
+    if i > 0 and a.button(f"◀ {title[track[i - 1]]}", use_container_width=True, key="nav_prev"):
+        st.switch_page(page_path(track[i - 1]))
     with b:
-        st.progress((i + 1) / len(PAGES), text=f"Slide {i + 1} de {len(PAGES)}")
-    if i < len(PAGES) - 1 and c.button(f"{PAGES[i + 1][2]} ▶", type="primary", use_container_width=True,
-                                        key="nav_next"):
-        st.switch_page(page_path(STEMS[i + 1]))
+        label = "Slide" if track is MAIN else "Apêndice"
+        st.progress((i + 1) / len(track), text=f"{label} {i + 1} de {len(track)}")
+    if i < len(track) - 1:
+        if c.button(f"{title[track[i + 1]]} ▶", type="primary", use_container_width=True, key="nav_next"):
+            st.switch_page(page_path(track[i + 1]))
+    elif track is EXTRA and c.button("↩ Voltar à conclusão", use_container_width=True, key="nav_back"):
+        st.switch_page(page_path("conclusao"))

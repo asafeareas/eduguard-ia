@@ -1,7 +1,7 @@
 import streamlit as st
 
 from app.common import get_summary, pct
-from app.slides import COURSE, CSS, PAGES, PRESENTERS, big_number, footer
+from app.slides import APPENDIX, COURSE, CSS, PAGES, PRESENTERS, big_number, footer
 
 st.markdown(CSS, unsafe_allow_html=True)
 m = get_summary()["model"]
@@ -23,15 +23,15 @@ st.markdown("<div class='eg-key'>💬 Em uma frase: usamos o que o estudante faz
 
 c1, c2, c3 = st.columns(3)
 with c1:
-    big_number("32.593", "matrículas reais analisadas (dataset público OULAD)")
+    big_number("32.593", "matrículas reais analisadas")
 with c2:
     big_number(f"{m['top_10pct']['precision'] / m['prevalence']:.1f}×".replace(".", ","),
-               "mais acertos que o acaso ao priorizar os 10% de maior risco")
+               "mais acertos que o acaso nos 10% de maior risco")
 with c3:
-    big_number("166", "testes automatizados (dados, modelo e painel), incluindo checagens contra \"cola\" do futuro")
+    big_number("170", "testes automatizados")
 
 st.subheader("Roteiro")
-sections = list(dict.fromkeys(p[0] for p in PAGES))
+sections = list(dict.fromkeys(p[0] for p in PAGES if p[0] != APPENDIX))
 cols = st.columns(len(sections))
 for i, (col, sec) in enumerate(zip(cols, sections)):
     titles = [p[2] for p in PAGES if p[0] == sec]

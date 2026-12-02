@@ -1,7 +1,7 @@
 # Painel-apresentação (Fase 06)
 
-O painel **é a própria apresentação**: 19 "slides" interativos que contam o projeto do problema à
-demonstração ao vivo. Cada slide tem uma mensagem-chave, um glossário dos termos técnicos e botões
+O painel **é a própria apresentação**: 12 slides curtos para cerca de 15 minutos, do problema à
+demonstração ao vivo, mais um **Apêndice** com 10 slides detalhados para as perguntas. Cada slide tem uma mensagem-chave, um glossário dos termos técnicos e botões
 ◀ anterior / próximo ▶. O modelo mostrado é o principal da Fase 05:
 **regressão logística v2, corte na semana 4, alvo = cancelamento do módulo**
 (PR-AUC 0,304 [0,289–0,321] contra prevalência 0,181).
@@ -36,27 +36,27 @@ apresentação para aquecer o cache.
 
 ## Slides
 
-| # | Parte | Slide | Interação |
+**Apresentação principal (~15 min)**: navegação com o botão **próximo ▶**.
+
+| # | Slide | Tempo | Interação |
 |---|---|---|---|
-| 1 | Introdução | EduGuard IA (capa e roteiro) | — |
-| 2 | Introdução | O problema | escolher a semana e ver quantos cancelamentos ainda estão no futuro |
-| 3 | Introdução | Nossa proposta | — |
-| 4 | Os dados | Onde buscamos dados (9 fontes) | filtrar por compatibilidade |
-| 5 | Os dados | O dataset OULAD | escolher tabela; gráfico de resultados |
-| 6 | Os dados | Validação dos dados | abas por tipo de verificação |
-| 7 | Os dados | O que os dados revelam (EDA) | escolher grupos e semanas no gráfico de cliques |
-| 8 | Como construímos | Vazamento de dados | mover o dia da previsão na linha do tempo |
-| 9 | Como construímos | Indicadores (features) | explorar os 7 fatores e a força de cada sinal por semana |
-| 10 | Como construímos | Treino e teste | passar o mouse nas partes da divisão |
-| 11 | Como construímos | Modelos comparados | slider da curva logística (pontos → probabilidade) |
-| 12 | Resultados | Como medimos | mover o limite de alerta: matriz de confusão e curva precisão × recall ao vivo |
-| 13 | Resultados | Resultados | escolher modelos; calibração com tooltip |
-| 14 | Resultados | Equidade e ética | — |
-| 15 | Resultados | E no Brasil? | — |
-| 16 | Demonstração | Painel da turma | filtros, capacidade da equipe, lista clicável |
-| 17 | Demonstração | Ficha do estudante | escolher estudante; detalhar fatores |
-| 18 | Demonstração | Simulador "e se?" | controles de comportamento |
-| 19 | Encerramento | Conclusão e referências | — |
+| 1 | EduGuard IA (capa) | 0:45 | — |
+| 2 | Problema e proposta | 1:15 | — |
+| 3 | Os dados | 1:15 | — |
+| 4 | O que os dados revelam | 1:15 | escolher grupos no gráfico de cliques |
+| 5 | Regra de ouro: não olhar o futuro | 1:30 | mover o dia da previsão |
+| 6 | Como construímos o modelo | 1:30 | ver os indicadores de cada fator |
+| 7 | Resultados | 1:30 | trocar a semana da previsão |
+| 8 | Ética e o caminho para o Brasil | 1:30 | — |
+| 9 | Painel da turma | 1:30 | capacidade da equipe; clicar num estudante |
+| 10 | Ficha do estudante | 1:00 | — |
+| 11 | Simulador "e se?" | 1:15 | controles de comportamento |
+| 12 | Conclusão | 0:45 | — |
+
+**Apêndice (para perguntas)**: no menu superior. Inclui fontes de dados avaliadas, tabelas do
+OULAD, validação dos dados, os 46 indicadores, a divisão treino/teste, os modelos e a curva
+logística, as métricas e o limite de alerta (matriz de confusão ao vivo), os resultados em
+detalhe (calibração e bootstrap), a equidade e a validação brasileira.
 
 Nomes da equipe e da disciplina na capa: preencher `PRESENTERS` e `COURSE` em `app/slides.py`
 (vazios ficam ocultos). A ordem dos slides também é definida lá (`PAGES`).
@@ -82,24 +82,14 @@ Nomes da equipe e da disciplina na capa: preencher `PRESENTERS` e `COURSE` em `a
 
 ## Roteiro da apresentação (~15 min)
 
-Basta avançar com o botão **próximo ▶** no fim de cada slide (ou usar o menu superior).
-O balão azul de cada slide é a frase a dizer; o quadro amarelo explica os termos técnicos.
-
-- **Slides 1–3 (2 min):** problema e proposta. No slide 2, alternar semana 2/4/6 mostra a janela de intervenção.
-- **Slides 4–7 (3 min):** de onde vieram os dados e como foram validados. No slide 7, comparar
-  "Aprovado" com "Cancelou".
-- **Slides 8–11 (4 min):** vazamento (mover o corte), indicadores, divisão 2013 → 2014 e modelos
-  (mover o slider da curva em S).
-- **Slides 12–15 (3 min):** no slide 12, mover o limite de alerta e mostrar a troca entre
-  precisão e recall; depois resultados, ética e Brasil.
-- **Slides 16–18 (3 min), ao vivo:** na turma, mover a capacidade para 20%; clicar no primeiro
-  estudante; na ficha, ler os fatores; no simulador, ligar a entrega da 1ª avaliação, subir as
-  semanas ativas para 4 e zerar os dias sem acesso (o risco cai de alto para moderado).
-- **Slide 19:** conclusão e perguntas.
+O balão azul de cada slide é a frase principal a dizer; o quadro amarelo explica os termos técnicos.
+Na demonstração (slides 9–11): mover a capacidade para 20%, clicar no primeiro estudante da lista,
+ler os fatores e, no simulador, ligar a entrega da 1ª avaliação, subir as semanas ativas para 4 e
+zerar os dias sem acesso (o risco cai de alto para moderado).
 
 Perguntas prováveis:
 - *"Por que não um modelo mais complexo?"* O gradient boosting não superou a regressão logística
-  (PR-AUC 0,285 contra 0,304), e o modelo linear é explicável por estudante.
+  (PR-AUC 0,285 contra 0,304; detalhes no Apêndice), e o modelo linear é explicável por estudante.
 - *"Funciona no Brasil?"* Ainda não foi validado: o protocolo e o contrato de dados estão prontos,
   mas falta a autorização da UFRN.
 - *"Rotular estudantes não é perigoso?"* O painel prioriza o acompanhamento e não decide nada.

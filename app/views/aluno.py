@@ -1,13 +1,15 @@
 import altair as alt
 import streamlit as st
 
-from app.common import (ACTIONS, BAND_LABELS, band_badge, factor_effects, pp, feature_detail, get_cohort, get_model, pct,
-                        sidebar_note)
+from app.common import (ACTIONS, BAND_LABELS, band_badge, factor_effects, feature_detail, get_cohort, get_model, pct,
+                        pp)
+from app.slides import footer, glossary, header
 from src.dashboard.labels import FACTORS
 
 cohort, model = get_cohort(), get_model()
-sidebar_note()
-st.title("🧑‍🎓 Ficha do estudante")
+header("aluno", "Demonstração: a ficha do estudante",
+       "Todo alerta vem com o porquê: quais fatores aumentaram ou reduziram o risco deste estudante e o que a "
+       "equipe pode fazer.")
 
 RESULT_PT = {"Withdrawn": "Cancelou o módulo", "Fail": "Reprovado", "Pass": "Aprovado",
              "Distinction": "Aprovado com distinção"}
@@ -49,7 +51,9 @@ with a:
 with b:
     eff = factor_effects(model, row)
     eff["rotulo"] = eff["pp"].map(pp)
-    st.markdown("**O que mais pesou nesta estimativa** (em pontos percentuais, comparado ao estudante médio)")
+    st.markdown("**O que mais pesou nesta estimativa**")
+    st.caption("Cada barra mostra quanto o fator mudou a probabilidade em pontos percentuais (p.p.), comparando "
+               "com um estudante médio. Vermelho aumenta o risco; verde reduz.")
     base = alt.Chart(eff).encode(alt.Y("fator:N", sort=eff["fator"].tolist(), title=None,
                                        axis=alt.Axis(labelLimit=260, labelOverlap=False)))
     bars = base.mark_bar().encode(
@@ -80,5 +84,14 @@ with st.expander("📜 Desfecho real (dado histórico, só para validar a demons
     st.write(f"Resultado final em 2014: **{RESULT_PT.get(r['final_result'], r['final_result'])}**.")
     st.caption("Em uso real esse resultado não existiria no momento do alerta (semana 4).")
 
-if st.button("🎛️ Simular cenários para este estudante", type="primary"):
+if st.button("🎛️ Simular cenários para este estudante"):
     st.switch_page("app/views/simulador.py")
+
+glossary({
+    "Ponto percentual (p.p.)": "diferença absoluta entre porcentagens: de 20% para 30% são +10 p.p.",
+    "Explicabilidade": "capacidade de mostrar por que o modelo chegou a um resultado; aqui, somando a "
+                       "contribuição de cada indicador (peso × valor do estudante).",
+    "Fator": "grupo de indicadores relacionados (ex.: todos os de entrega de avaliações), somados para a "
+             "explicação ficar estável e fácil de ler.",
+})
+footer("aluno")

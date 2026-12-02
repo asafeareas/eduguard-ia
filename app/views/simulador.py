@@ -2,13 +2,15 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from app.common import BAND_LABELS, band_badge, factor_effects, pp, get_cohort, get_model, pct, sidebar_note, simulate
+from app.common import BAND_LABELS, band_badge, factor_effects, get_cohort, get_model, pct, pp, simulate
+from app.slides import footer, glossary, header
 
 cohort, model = get_cohort(), get_model()
-sidebar_note()
-st.title("🎛️ Simulador \"e se?\"")
-st.caption("Altere o comportamento do estudante nas 4 primeiras semanas e veja como a estimativa de risco muda. "
-           "É uma simulação aproximada para fins de demonstração: o modelo mostra **associação**, não causa.")
+header("simulador", "Demonstração: simulador \"e se?\"",
+       "E se este estudante tivesse entregado a avaliação e acessado o curso toda semana? Mexa nos controles e "
+       "veja o risco mudar na hora.")
+st.caption("Simulação aproximada para fins didáticos: o modelo mede **associação**, não causa. Mudar o "
+           "comportamento não garante o resultado, mas mostra o que o modelo considera importante.")
 
 ordered = cohort.sort_values("p", ascending=False)
 keys = ordered["key"].tolist()
@@ -76,3 +78,11 @@ with out:
         alt.Color("cenário:N", scale=alt.Scale(range=["#a0aec0", "#2b6cb0"]), legend=alt.Legend(orient="bottom")),
         tooltip=["fator", "cenário", alt.Tooltip("pp:Q", format="+.1%")],
     ).properties(height=380), use_container_width=True)
+
+glossary({
+    "Simulação contrafactual (\"e se?\")": "alterar uma ou mais características de um caso e recalcular a "
+                                            "previsão, mantendo todo o resto igual.",
+    "Associação × causa": "o modelo aprendeu que quem entrega avaliações cancela menos; isso não prova que a "
+                          "entrega, sozinha, impede o cancelamento.",
+})
+footer("simulador")

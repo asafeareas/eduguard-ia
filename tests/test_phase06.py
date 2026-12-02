@@ -112,9 +112,30 @@ def test_submitting_first_assessment_lowers_risk_on_average(model, cohort):
     assert np.mean(deltas) < -0.05
 
 
-# ----------------------------------------------------------------------------- pages
-@pytest.mark.parametrize("page", ["overview", "turma", "aluno", "simulador", "desempenho"])
-def test_page_renders_without_exception(page):
+# ----------------------------------------------------------------------------- slides
+from app.slides import PAGES, STEMS  # noqa: E402
+
+
+def test_every_slide_has_a_file_and_no_orphan_pages():
+    views = {f.stem for f in (ROOT / "app" / "views").glob("*.py") if f.stem != "__init__"}
+    assert len(STEMS) == len(set(STEMS))
+    assert set(STEMS) == views
+
+
+@pytest.mark.parametrize("stem", STEMS)
+def test_slide_renders_without_exception(stem):
     from streamlit.testing.v1 import AppTest
-    at = AppTest.from_file(str(ROOT / "app" / "views" / f"{page}.py"), default_timeout=60).run()
+    at = AppTest.from_file(str(ROOT / "app" / "views" / f"{stem}.py"), default_timeout=60).run()
+    assert not at.exception, at.exception
+    titles = [t.value for t in at.title]
+    if stem != "capa":
+        assert titles, "every slide has a title"
+        # every content slide explains its technical terms, except the cover and the closing slide
+        if stem != "conclusao":
+            assert any("Termos técnicos" in m.value for m in at.markdown), "glossary missing"
+
+
+def test_entry_point_builds_navigation():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=60).run()
     assert not at.exception, at.exception

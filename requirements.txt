@@ -14,3 +14,5 @@ ipykernel==6.29.5
 pyarrow==18.1.0      # Phase 03 — Parquet storage for processed datasets
 scikit-learn==1.6.1  # Phase 04 — pipelines, logistic regression, gradient boosting, metrics
 joblib==1.6.0        # Phase 04 — model serialisation (artefacts are not versioned)
+streamlit==1.68.0    # Phase 06 — demonstration dashboard (brings altair for the charts)
+altair==6.3.0

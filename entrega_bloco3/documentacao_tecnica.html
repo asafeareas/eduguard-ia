@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EduGuard IA — Documentação Técnica de Implementação e Testes (Bloco 3)</title>
+<!--
+  Formatação segundo a ABNT:
+  NBR 14724:2011 (trabalhos acadêmicos) — A4; margens 3 cm (sup./esq.) e 2 cm (inf./dir.); Arial 12;
+    espaçamento 1,5; citações longas, legendas, fontes, tabelas e referências em tamanho 10 e espaço simples;
+    paginação no canto superior direito, contada a partir da folha de rosto e exibida a partir da introdução.
+  NBR 6024:2012 (numeração progressiva) · NBR 6027:2012 (sumário) · NBR 6028:2021 (resumo)
+  NBR 10520:2023 (citações, sistema autor-data) · NBR 6023:2018 (referências)
+  IBGE, Normas de apresentação tabular (tabelas abertas nas laterais).
+  Gere o PDF com: python entrega_bloco3/tools/build_abnt.py
+-->
+<style>
+@page {
+  size: A4;
+  margin: 3cm 2cm 2cm 3cm;
+  @top-right { content: counter(page); font: 10pt Arial, sans-serif; vertical-align: bottom; padding-bottom: 1cm; }
+}
+@page :first { counter-reset: page -1; }          /* a capa não é contada; a folha de rosto é a página 1 */
+@page pre { @top-right { content: none; } }        /* elementos pré-textuais: contados, mas sem número impresso */
+.pre { page: pre; }
+
+body { font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.5; color: #000; margin: 0; }
+p { margin: 0; text-align: justify; text-indent: 1.25cm; }
+p.ni { text-indent: 0; }
+
+/* Seções (NBR 6024): primária em maiúsculas e negrito, iniciando em página nova (folha ímpar não exigida em anverso);
+   secundária em maiúsculas sem negrito; terciária em negrito. Espaço de 1,5 antes e depois. */
+h1, h2, h3 { font-size: 12pt; margin: 18pt 0 18pt 0; line-height: 1.5; text-align: left; page-break-after: avoid; }
+h1 { font-weight: bold; text-transform: uppercase; page-break-before: always; margin-top: 0; }
+h2 { font-weight: normal; text-transform: uppercase; }
+h3 { font-weight: bold; }
+h1.c { text-align: center; }                       /* títulos sem indicativo numérico: centralizados */
+
+/* Alíneas (NBR 6024) */
+ol.al { list-style: none; margin: 0 0 0 1.25cm; padding: 0; counter-reset: al; }
+ol.al > li { counter-increment: al; text-align: justify; padding-left: .7cm; text-indent: -.7cm; }
+ol.al > li::before { content: counter(al, lower-alpha) ") "; display: inline-block; width: .7cm; text-indent: 0; }
+
+/* Ilustrações e tabelas: identificação acima, fonte abaixo, tamanho 10, espaço simples */
+.cap { font-size: 10pt; line-height: 1.0; text-align: center; margin: 12pt 0 4pt 0; page-break-after: avoid; }
+.src { font-size: 10pt; line-height: 1.0; text-align: left; margin: 4pt 0 12pt 0; }
+.ill { text-align: center; page-break-inside: avoid; }
+.ill img { max-width: 100%; max-height: 105mm; object-fit: contain; }
+.blk { page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; line-height: 1.15; margin: 0 auto; }
+th, td { padding: 2pt 4pt; vertical-align: top; text-align: left; }
+td.n, th.n { text-align: right; }
+tr { page-break-inside: avoid; }
+/* Tabela (IBGE): só traços horizontais de topo, cabeçalho e base; laterais abertas */
+table.tab { border-top: 1px solid #000; border-bottom: 1px solid #000; }
+table.tab th { border-bottom: 1px solid #000; font-weight: bold; }
+/* Quadro: informação textual, fechado */
+table.qua th, table.qua td { border: 1px solid #000; }
+table.qua th { font-weight: bold; }
+code, pre { font-family: "Courier New", Consolas, monospace; }
+code { font-size: 10pt; overflow-wrap: anywhere; }
+pre { font-size: 9pt; line-height: 1.2; text-align: left; margin: 0; padding: 6pt 8pt; border: 1px solid #000; white-space: pre-wrap; }
+
+/* Capa e folha de rosto */
+.cover, .title-page { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; page-break-after: always; }
+.cover .inst, .cover .authors, .title-page .authors { text-transform: uppercase; font-weight: bold; }
+.cover .title, .title-page .title { font-weight: bold; text-transform: uppercase; }
+.nature { width: 50%; margin-left: 50%; text-align: justify; font-size: 10pt; line-height: 1.0; }
+
+/* Resumo (NBR 6028) e sumário (NBR 6027) */
+.resumo p { text-indent: 0; }
+.kw { margin-top: 12pt; text-indent: 0; }
+.toc { width: 100%; font-size: 12pt; line-height: 1.5; table-layout: fixed; }
+.toc td { padding: 0; border: none; }
+.toc .num { width: 1.3cm; }
+.toc .pg { width: 1cm; text-align: right; }
+.toc .t1 { font-weight: bold; text-transform: uppercase; }
+.toc .t2 { text-transform: uppercase; }
+.toc .dots { overflow: hidden; white-space: nowrap; max-width: 0; }
+.toc .dots::after { content: " ....................................................................................................................................................................."; }
+
+/* Referências (NBR 6023): alinhadas à esquerda, espaço simples, separadas por uma linha em branco */
+.refs p { text-indent: 0; text-align: left; line-height: 1.0; margin: 0 0 12pt 0; }
+.ph { background: #fff3cd; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ CAPA (NBR 14724, 4.1.1) -->
+<section class="cover pre">
+  <div class="inst">Centro Universitário de Excelência – UNEX</div>
+  <div class="authors">Asafe Dorea<br>Samir Cabral<br>Samuel Nascimento<br>Marco Douglas<br>Jean Moraes</div>
+  <div>
+    <div class="title">EduGuard IA:</div>
+    <div>documentação técnica de implementação e testes de um sistema de alerta antecipado de risco de evasão</div>
+  </div>
+  <div>Vitória da Conquista – BA<br>2026</div>
+</section>
+
+<!-- ============================================================ FOLHA DE ROSTO (NBR 14724, 4.2.1.1) -->
+<section class="title-page pre">
+  <div class="authors">Asafe Dorea<br>Samir Cabral<br>Samuel Nascimento<br>Marco Douglas<br>Jean Moraes</div>
+  <div>
+    <div class="title">EduGuard IA:</div>
+    <div>documentação técnica de implementação e testes de um sistema de alerta antecipado de risco de evasão</div>
+  </div>
+  <div class="nature">Documentação técnica apresentada à disciplina Mineração de Dados do Centro
+  Universitário de Excelência – UNEX como requisito parcial de avaliação do Bloco 3 do Projeto
+  Semestral.<br><br>Professor: Wallas Froes.</div>
+  <div>Vitória da Conquista – BA<br>2026</div>
+</section>
+
+<!-- ============================================================ RESUMO (NBR 6028) -->
+<section class="pre resumo" style="page-break-after: always">
+  <h1 class="c" style="page-break-before: auto">Resumo</h1>
+  <p>Este documento descreve a implementação, os resultados e os testes do EduGuard IA, módulo
+  analítico que estima, na quarta semana de uma disciplina, a probabilidade de o estudante
+  cancelá-la e explica quais comportamentos pesaram na estimativa. O problema foi tratado como
+  classificação supervisionada sobre o Open University Learning Analytics Dataset, com 32.593
+  matrículas e 10,6 milhões de registros de acesso ao ambiente virtual. Os atributos foram
+  calculados apenas com eventos anteriores ao dia de corte, e os modelos foram treinados com dados
+  de 2013 e avaliados com dados de 2014. Foram comparados três baselines, regressão logística e
+  gradient boosting. A regressão logística, sem atributos sensíveis, obteve área sob a curva
+  precisão-recall de 0,304 (intervalo de confiança de 95% de 0,289 a 0,321), contra 0,181 do acaso
+  e 0,213 do melhor baseline, com diferença de apenas 0,013 no ROC-AUC entre treino e teste,
+  enquanto o gradient boosting apresentou sobreajuste (diferença de 0,216). Entre os 10% de maior
+  risco, 39% cancelaram de fato, o dobro do esperado em uma seleção aleatória. A solução foi
+  entregue como painel interativo e verificada por 170 testes automatizados. O produto está pronto
+  para piloto supervisionado, mas ainda depende de validação com dados brasileiros.</p>
+  <p class="kw"><b>Palavras-chave:</b> mineração de dados; evasão estudantil; classificação; learning analytics; regressão logística.</p>
+</section>
+
+<!-- ============================================================ SUMÁRIO (NBR 6027) -->
+<section class="pre" style="page-break-after: always">
+  <h1 class="c" style="page-break-before: auto">Sumário</h1>
+  <table class="toc" id="toc"><!--TOC--></table>
+</section>
+
+<!-- ============================================================ 1 INTRODUÇÃO -->
+<h1 id="s1">1 Introdução</h1>
+<p>A evasão costuma ser percebida pela coordenação apenas quando o cancelamento é formalizado,
+momento em que já não há intervenção possível. A literatura descreve o abandono como resultado de
+um processo gradual de afastamento acadêmico e social do estudante (TINTO, 1975). Esse processo
+deixa sinais nos registros digitais das primeiras semanas, como a redução de acessos ao ambiente
+virtual e a falta de entrega das primeiras avaliações.</p>
+<p>O EduGuard IA usa esses registros para estimar, na quarta semana, a probabilidade de cada
+estudante cancelar a disciplina, classificar o risco em faixas e indicar os fatores que mais pesaram,
+com uma ação sugerida para a equipe pedagógica. O objetivo é apoiar a priorização dos contatos. O
+sistema não toma decisões automáticas.</p>
+<p>Este documento complementa a especificação do Bloco 2. A seção 2 descreve a arquitetura e o
+pipeline analítico. A seção 3 apresenta os resultados e o valor para a tomada de decisão. A seção 4
+explica como reproduzir o projeto. A seção 5 trata da metodologia e dos resultados dos testes. A
+seção 6 reúne a rastreabilidade, e a seção 7 traz as considerações finais. Todos os números citados
+vêm de arquivos versionados no repositório <code>https://github.com/asafeareas/eduguard-ia</code>.</p>
+
+<!-- ============================================================ 2 ARQUITETURA -->
+<h1 id="s2">2 Arquitetura de implementação e pipeline analítico</h1>
+
+<h2 id="s2-1">2.1 Visão geral</h2>
+<p>O projeto foi organizado em camadas que se comunicam apenas por arquivos versionáveis
+(Parquet e JSON de metadados). Assim, cada etapa pode ser executada e testada isoladamente, e o
+painel final não depende do conjunto de dados bruto nem de objetos serializados em <i>pickle</i>. A
+sequência segue as fases do CRISP-DM (CHAPMAN <i>et al.</i>, 2000): entendimento do problema e dos
+dados (fases 01 e 02), preparação (fase 03), modelagem e avaliação (fases 04 e 05) e implantação
+demonstrativa (fase 06). O conjunto Predict Students' Dropout and Academic Success (REALINHO
+<i>et al.</i>, 2021) foi usado apenas em um experimento independente com dados de ingresso; o modelo
+apresentado neste documento usa somente o OULAD. A Figura 1 resume o fluxo.</p>
+
+<div class="blk">
+<div class="cap">Figura 1 – Pipeline analítico do EduGuard IA</div>
+<pre>data/raw/  (OULAD e UCI 697, imutáveis, com SHA-256 em *.source.json)
+    |  src/data/                 download, carga, qualidade, registro das fontes
+    v
+data/interim/  cliques semanais e "snapshots" por corte (dias 13, 27 e 41)
+    |  src/feature_engineering/  agregação as-of, construção e catálogo de atributos
+    v
+data/processed/oulad/week_0{2,4,6}/*.parquet  + manifest.json (hash, commit, regras)
+    |  src/modeling/             divisão, pré-processamento, baselines, treino,
+    |                            avaliação, calibração, equidade, thresholds
+    v
+reports/modeling_v2/**/results.json  (métricas, IC, seleção, proveniência)
+    |  src/dashboard/export.py   modelo traduzido para JSON (sem pickle) e conferido
+    v
+reports/dashboard/{model.json, cohort.parquet, summary.json}
+    |  streamlit_app.py + app/views/*.py
+    v
+Painel interativo: turma -> ficha do estudante -> simulador "e se?"</pre>
+<div class="src">Fonte: elaborada pelos autores (2026).</div>
+</div>
+
+<h2 id="s2-2">2.2 Módulos de código</h2>
+<p>O Quadro 1 apresenta a responsabilidade de cada pacote e a principal decisão de projeto
+associada a ele.</p>
+<div class="cap">Quadro 1 – Módulos de código e decisões de projeto</div>
+<table class="qua">
+<thead><tr><th>Pacote</th><th>Responsabilidade</th><th>Decisão de projeto</th></tr></thead>
+<tr><td><code>src/data</code></td><td>Registro das fontes, download com checagem de hash, extração segura de ZIP e perfis de qualidade</td><td>Download do OULAD exige <code>--approved</code>; a extração rejeita <i>path traversal</i></td></tr>
+<tr><td><code>src/analysis</code></td><td>Análise exploratória, catálogo de vazamento, 17 gráficos e geração dos 3 notebooks</td><td>Notebooks gerados e executados por código, para serem reprodutíveis</td></tr>
+<tr><td><code>src/feature_engineering</code></td><td>Construção de 46 indicadores por estudante, só com eventos até o dia de corte</td><td>Função <i>as-of</i> única para cliques e avaliações nos três cortes</td></tr>
+<tr><td><code>src/modeling</code></td><td>Divisão por estudante, pipelines scikit-learn, baselines, busca de hiperparâmetros, calibração, bootstrap, equidade e thresholds</td><td>Todo pré-processamento dentro de <code>Pipeline</code>, ajustado só no treino</td></tr>
+<tr><td><code>src/validation</code></td><td>Correspondência OULAD–Brasil, contrato de dados (LGPD) e avaliação externa sem reajuste</td><td>Preparado para os dados da UFRN, ainda sem autorização</td></tr>
+<tr><td><code>src/dashboard</code></td><td>Exportação da regressão logística para JSON, previsão em NumPy e agrupamento das contribuições em 7 fatores</td><td>A exportação falha se a previsão diferir da original do scikit-learn</td></tr>
+<tr><td><code>src/evaluation</code></td><td><code>overfitting.py</code>: desempenho em treino, validação, calibração e teste</td><td>Usa os modelos salvos, sem retreinar</td></tr>
+<tr><td><code>app/</code></td><td>Painel Streamlit; cada arquivo em <code>app/views</code> é uma tela</td><td>Lê só <code>reports/dashboard/</code>; roda num clone limpo</td></tr>
+</table>
+<div class="src">Fonte: elaborado pelos autores (2026).</div>
+
+<h2 id="s2-3">2.3 Engenharia de atributos com corte temporal</h2>
+<p>O principal risco técnico do problema é o vazamento de informação do futuro para o modelo, que
+Kaufman <i>et al.</i> (2012) apontam como uma das falhas mais comuns em mineração de dados. No
+OULAD (KUZILEK; HLOSTA; ZDRAHAL, 2017), a tabela de matrícula traz a data de cancelamento, e as
+tabelas de cliques e de notas cobrem o semestre inteiro. Um modelo treinado sem controle aprenderia
+que quem não acessou o ambiente depois do dia 60 cancelou, informação que não existe na semana 4.
+Por isso, cada atributo é calculado por uma agregação <i>as-of</i>, que considera somente eventos com
+data menor ou igual ao dia de corte (13, 27 ou 41). Estudantes que já haviam cancelado antes do
+corte saem da população, porque para eles não há o que prever. A Tabela 1 mostra a composição dos
+46 preditores da semana 4.</p>
+<div class="blk">
+<div class="cap">Tabela 1 – Grupos de preditores do modelo da semana 4</div>
+<table class="tab">
+<tr><th>Grupo</th><th>Exemplos de indicadores</th><th class="n">Quantidade</th></tr>
+<tr><td>Engajamento</td><td>total de cliques, dias ativos, percentil de cliques na turma, cliques nos últimos 14 dias, semanas inativas, dias desde o último acesso, tendência semanal</td><td class="n">26</td></tr>
+<tr><td>Avaliações</td><td>avaliações vencidas não entregues, peso perdido, entrega da 1ª avaliação, taxa de entrega, entregas no prazo, antecedência média</td><td class="n">11</td></tr>
+<tr><td>Contexto</td><td>disciplina, semestre de oferta, duração, número de avaliações previstas</td><td class="n">4</td></tr>
+<tr><td>Ingresso</td><td>escolaridade prévia, tentativas anteriores, faixa etária, região, antecedência da matrícula</td><td class="n">5</td></tr>
+<tr><td><b>Total</b></td><td></td><td class="n"><b>46</b></td></tr>
+</table>
+<div class="src">Fonte: elaborada pelos autores (2026), com base em <code>reports/modeling_v2/oulad/week_04/target_withdrawn/results.json</code>.</div>
+</div>
+<p>Gênero, deficiência e faixa de privação socioeconômica (IMD) permanecem no conjunto de dados
+apenas para auditoria e não entram no modelo, conforme discutido na subseção 3.5.</p>
+
+<h2 id="s2-4">2.4 Divisão dos dados</h2>
+<p>A divisão reproduz o uso real: o modelo aprende com o passado e é avaliado no ano seguinte.</p>
+<ol class="al">
+<li>os dados de 2013 foram divididos por estudante, com <code>GroupShuffleSplit</code> e semente 42,
+em treino (60%, 7.085 matrículas na semana 4), validação (20%, 2.362) para escolher hiperparâmetros
+e calibração (20%, 2.360) para calibrador, threshold e faixas de risco;</li>
+<li>os dados de 2014 formam o teste (14.185 matrículas e 2.566 cancelamentos), usado uma única vez,
+ao final;</li>
+<li>os 1.368 estudantes presentes nos dois anos foram retirados do teste e avaliados à parte, para
+que nenhum estudante visto no treino participasse da avaliação.</li>
+</ol>
+
+<h2 id="s2-5">2.5 Modelos e justificativa dos algoritmos</h2>
+<p>A tarefa foi tratada como classificação porque o gestor precisa de uma resposta por estudante
+(cancela ou não cancela) acompanhada de uma probabilidade. Regressão não se aplica a um alvo
+binário, e técnicas de agrupamento descartariam o rótulo histórico, que é a informação mais
+valiosa disponível. A métrica principal é a área sob a curva precisão-recall (PR-AUC), porque a
+classe positiva é minoritária (18%) e, nesse cenário, o ROC-AUC pode parecer bom mesmo quando a
+precisão no topo da lista é baixa (SAITO; REHMSMEIER, 2015). O Quadro 2 lista os modelos
+comparados.</p>
+<div class="blk">
+<div class="cap">Quadro 2 – Modelos comparados e espaço de busca</div>
+<table class="qua">
+<tr><th>Modelo</th><th>Papel</th><th>Busca na validação</th></tr>
+<tr><td>Prevalência</td><td>Piso: prevê a taxa média para todos</td><td>—</td></tr>
+<tr><td>Taxa da disciplina</td><td>Baseline do que a coordenação já sabe: risco histórico da disciplina</td><td>Mínimo de 30 registros por disciplina</td></tr>
+<tr><td>Regra de inatividade</td><td>Baseline operacional: alerta se o estudante ficou N dias sem acesso</td><td>N de 1 ao corte + 2, por F1</td></tr>
+<tr><td>Regressão logística</td><td>Modelo principal: linear, calibrável e explicável por estudante (HOSMER; LEMESHOW; STURDIVANT, 2013)</td><td>L1 ou L2 e C de 0,01 a 3 (12 combinações)</td></tr>
+<tr><td>Gradient boosting</td><td>Alternativa não linear, capaz de captar interações (FRIEDMAN, 2001; KE <i>et al.</i>, 2017)</td><td>16 combinações de taxa, folhas, tamanho mínimo da folha e iterações</td></tr>
+</table>
+<div class="src">Fonte: elaborado pelos autores (2026).</div>
+</div>
+<p>Todos os modelos foram implementados com scikit-learn (PEDREGOSA <i>et al.</i>, 2011). A escolha
+final da regressão logística é justificada na subseção 3.3.</p>
+
+<h2 id="s2-6">2.6 Do modelo ao produto</h2>
+<p>O painel não carrega o arquivo <code>models.joblib</code>. O módulo
+<code>src/dashboard/export.py</code> lê a mediana de imputação, a média e o desvio de padronização,
+as categorias codificadas e os 46 coeficientes, grava tudo em <code>model.json</code> e recalcula as
+probabilidades da coorte de 2014 em NumPy. Se alguma probabilidade diferir da previsão salva na
+fase 05, o processo é interrompido. A explicação de cada estudante usa a decomposição exata do
+logit: a contribuição de um indicador é o coeficiente multiplicado pela diferença entre o valor
+padronizado e a média do treino. As contribuições são somadas em sete fatores com nomes que a
+equipe pedagógica entende, como "Entrega de avaliações" e "Frequência e regularidade de acesso".</p>
+
+<!-- ============================================================ 3 RESULTADOS -->
+<h1 id="s3">3 Resultados, métricas e valor agregado</h1>
+
+<h2 id="s3-1">3.1 Padrões descobertos</h2>
+<p>A mineração revelou os seguintes padrões:</p>
+<ol class="al">
+<li>o cancelamento é tardio, mas o desengajamento é precoce: 31% das matrículas do OULAD terminam
+em cancelamento e, na semana 4, 50,4% desses cancelamentos ainda não ocorreram;</li>
+<li>a primeira avaliação é o sinal mais forte: na semana 4, embaralhar os atributos de avaliação
+reduz o PR-AUC da validação em 0,067, contra 0,022 para engajamento, 0,013 para contexto e 0,012
+para ingresso;</li>
+<li>na semana 2, quando ainda não há avaliação vencida, o engajamento relativo à turma é o
+indicador mais útil;</li>
+<li>a escolaridade prévia tem coeficiente negativo estável nos três cortes, ou seja, quem chega
+com mais escolaridade tende a cancelar menos;</li>
+<li>esperar não compensa: da semana 4 para a 6 o ROC-AUC não melhora (0,665 e 0,663), e o alerta
+chega duas semanas depois.</li>
+</ol>
+<div class="ill">
+<div class="cap">Figura 2 – Importância por grupo de atributos em cada semana de corte</div>
+<img src="../reports/modeling/figures/oulad_group_importance_by_week.png" style="width:80%">
+<div class="src">Fonte: elaborada pelos autores (2026). Queda de PR-AUC na validação ao embaralhar cada grupo.</div>
+</div>
+
+<h2 id="s3-2">3.2 Desempenho no teste</h2>
+<p>A Tabela 2 apresenta o desempenho dos modelos no teste de 2014, nunca usado no treino. Os
+intervalos de confiança de 95% foram obtidos por bootstrap de estudantes com 1.000 reamostragens
+(EFRON; TIBSHIRANI, 1993).</p>
+<div class="blk">
+<div class="cap">Tabela 2 – Desempenho no teste de 2014 por semana de corte (alvo: cancelamento da disciplina)</div>
+<table class="tab">
+<tr><th>Semana</th><th>Modelo</th><th class="n">PR-AUC (IC 95%)</th><th class="n">Prevalência</th><th class="n">Ganho</th><th class="n">ROC-AUC</th><th class="n">Brier</th><th class="n">ECE</th></tr>
+<tr><td>2</td><td>Regressão logística</td><td class="n">0,267 (0,255–0,281)</td><td class="n">0,194</td><td class="n">1,38</td><td class="n">0,624</td><td class="n">0,152</td><td class="n">0,017</td></tr>
+<tr><td>2</td><td>Gradient boosting</td><td class="n">0,250 (0,239–0,264)</td><td class="n">0,194</td><td class="n">1,29</td><td class="n">0,599</td><td class="n">0,154</td><td class="n">0,021</td></tr>
+<tr><td><b>4</b></td><td><b>Regressão logística</b></td><td class="n"><b>0,304 (0,289–0,321)</b></td><td class="n">0,181</td><td class="n"><b>1,68</b></td><td class="n">0,665</td><td class="n">0,140</td><td class="n">0,020</td></tr>
+<tr><td>4</td><td>Gradient boosting</td><td class="n">0,285 (0,270–0,301)</td><td class="n">0,181</td><td class="n">1,57</td><td class="n">0,651</td><td class="n">0,142</td><td class="n">0,013</td></tr>
+<tr><td>6</td><td>Regressão logística</td><td class="n">0,263 (0,249–0,276)</td><td class="n">0,167</td><td class="n">1,57</td><td class="n">0,663</td><td class="n">0,133</td><td class="n">0,029</td></tr>
+<tr><td>6</td><td>Gradient boosting</td><td class="n">0,266 (0,254–0,283)</td><td class="n">0,167</td><td class="n">1,59</td><td class="n">0,654</td><td class="n">0,133</td><td class="n">0,015</td></tr>
+</table>
+<div class="src">Fonte: elaborada pelos autores (2026), com base em <code>reports/phase05/v1_vs_v2_metrics.csv</code>. Ganho = PR-AUC ÷ prevalência.</div>
+</div>
+<p>Na semana 4, a taxa histórica da disciplina obteve PR-AUC de 0,213 e a regra de inatividade,
+0,195. A diferença entre a regressão logística e o melhor baseline foi de +0,094, com intervalo de
++0,082 a +0,107 em bootstrap pareado por estudante. Como o intervalo exclui zero com folga, o
+modelo acrescenta informação além do que a coordenação já sabe pelo histórico da disciplina
+(Figura 3).</p>
+<div class="ill">
+<div class="cap">Figura 3 – Curvas de precisão e recall na semana 4 (teste de 2014)</div>
+<img src="../reports/modeling/figures/oulad_week04_pr_curves.png" style="width:72%">
+<div class="src">Fonte: elaborada pelos autores (2026).</div>
+</div>
+
+<h2 id="s3-3">3.3 Validação e controle de sobreajuste</h2>
+<p>O sobreajuste foi controlado em quatro frentes. A primeira é a seleção fora do treino: os
+hiperparâmetros foram escolhidos pelo PR-AUC na validação, com estudantes que o modelo não viu. Na
+semana 4 venceu a penalização L2 com C = 0,01, a regularização mais forte da busca. A Figura 4
+mostra que, com L2, a curva é praticamente plana: dar mais liberdade ao modelo não melhora o
+desempenho fora do treino. Com L1, a regularização excessiva zera coeficientes úteis e o
+desempenho cai.</p>
+<div class="ill">
+<div class="cap">Figura 4 – Curva de complexidade da regressão logística na semana 4</div>
+<img src="../reports/bloco3/lr_complexity_week04.png" style="width:66%">
+<div class="src">Fonte: elaborada pelos autores (2026), com base em <code>reports/bloco3/overfitting.json</code>.</div>
+</div>
+<p>A segunda frente é a comparação entre treino e teste. O script
+<code>src/evaluation/overfitting.py</code> recarrega os modelos salvos e mede o desempenho em cada
+partição, como mostra a Tabela 3.</p>
+<div class="blk">
+<div class="cap">Tabela 3 – ROC-AUC por partição e diferença entre treino e teste</div>
+<table class="tab">
+<tr><th>Semana</th><th>Modelo</th><th class="n">Treino</th><th class="n">Validação</th><th class="n">Calibração</th><th class="n">Teste 2014</th><th class="n">Treino − teste</th></tr>
+<tr><td>2</td><td>Regressão logística</td><td class="n">0,670</td><td class="n">0,657</td><td class="n">0,646</td><td class="n">0,624</td><td class="n">0,046</td></tr>
+<tr><td>2</td><td>Gradient boosting</td><td class="n">0,837</td><td class="n">0,642</td><td class="n">0,638</td><td class="n">0,599</td><td class="n"><b>0,238</b></td></tr>
+<tr><td><b>4</b></td><td><b>Regressão logística</b></td><td class="n">0,678</td><td class="n">0,664</td><td class="n">0,690</td><td class="n">0,665</td><td class="n"><b>0,013</b></td></tr>
+<tr><td>4</td><td>Gradient boosting</td><td class="n">0,867</td><td class="n">0,663</td><td class="n">0,690</td><td class="n">0,651</td><td class="n"><b>0,216</b></td></tr>
+<tr><td>6</td><td>Regressão logística</td><td class="n">0,688</td><td class="n">0,676</td><td class="n">0,697</td><td class="n">0,668</td><td class="n">0,020</td></tr>
+<tr><td>6</td><td>Gradient boosting</td><td class="n">0,859</td><td class="n">0,673</td><td class="n">0,671</td><td class="n">0,654</td><td class="n"><b>0,205</b></td></tr>
+</table>
+<div class="src">Fonte: elaborada pelos autores (2026), com base em <code>reports/bloco3/overfitting.json</code>. Escores antes da calibração.</div>
+</div>
+<p>A regressão logística praticamente não se sobreajusta: o ROC-AUC cai apenas 0,013 do treino
+para o teste na semana 4. O gradient boosting chega a 0,867 no treino e cai para 0,651 no teste,
+porque memoriza padrões que não se repetem em 2014. Esse é o principal argumento técnico para a
+escolha da regressão logística, ao lado da possibilidade de explicar a estimativa de cada
+estudante.</p>
+<p>A terceira frente é o uso único do teste: os dados de 2014 só foram avaliados no final, e um
+teste automatizado embaralha os rótulos do teste e confirma que nada do que foi aprendido muda. A
+quarta é a verificação da calibração. O erro de calibração esperado (ECE) foi de 0,020 na semana 4;
+a média prevista (20,1%) ficou próxima da observada (18,1%), e o decil de maior risco previu 39,9%
+contra 39,0% observados. Os métodos de Platt e isotônico (NICULESCU-MIZIL; CARUANA, 2005) foram
+testados na partição de calibração, mas reduziram o escore de Brier em menos de 0,5% (de 0,1318
+para 0,1312), e o modelo foi mantido sem calibrador. O balanceamento de classes também foi
+testado: não melhorou a ordenação (PR-AUC 0,301) e prejudicou a calibração (média prevista 0,49 e
+ECE 0,31).</p>
+
+<h2 id="s3-4">3.4 Contribuição para a tomada de decisão</h2>
+<p>Com o modelo, a pergunta da coordenação deixa de ser "quem já desistiu?" e passa a ser "com a
+equipe disponível, quem deve ser procurado primeiro?". A Tabela 4 responde a essa pergunta com a
+coorte de teste de 2014, e a Tabela 5 mostra que as faixas de risco ordenam bem os desfechos
+observados.</p>
+<div class="blk">
+<div class="cap">Tabela 4 – Resultado do acompanhamento por capacidade da equipe (teste de 2014)</div>
+<table class="tab">
+<tr><th>Capacidade</th><th class="n">Contatados</th><th class="n">Cancelariam</th><th class="n">Precisão</th><th class="n">Seleção aleatória</th><th class="n">Ganho</th></tr>
+<tr><td>10% da turma</td><td class="n">1.419</td><td class="n">554</td><td class="n">39,0%</td><td class="n">257</td><td class="n">2,2</td></tr>
+<tr><td>20% da turma</td><td class="n">2.837</td><td class="n">948</td><td class="n">33,4%</td><td class="n">513</td><td class="n">1,8</td></tr>
+</table>
+<div class="src">Fonte: elaborada pelos autores (2026), com base em <code>reports/dashboard/summary.json</code>.</div>
+</div>
+
+<div class="blk">
+<div class="cap">Tabela 5 – Faixas de risco e cancelamento observado (teste de 2014)</div>
+<table class="tab">
+<tr><th>Faixa</th><th>Limite de probabilidade</th><th class="n">Estudantes</th><th class="n">% da coorte</th><th class="n">Cancelaram</th><th>Uso sugerido</th></tr>
+<tr><td>Alto</td><td>a partir de 0,348</td><td class="n">1.294</td><td class="n">9,1</td><td class="n">39,6%</td><td>contato individual do tutor</td></tr>
+<tr><td>Moderado</td><td>de 0,174 a 0,348</td><td class="n">6.209</td><td class="n">43,8</td><td class="n">21,2%</td><td>lembretes e acompanhamento</td></tr>
+<tr><td>Baixo</td><td>abaixo de 0,174</td><td class="n">6.682</td><td class="n">47,1</td><td class="n">11,0%</td><td>rotina normal</td></tr>
+</table>
+<div class="src">Fonte: elaborada pelos autores (2026), com base em <code>reports/dashboard/summary.json</code>.</div>
+</div>
+<p>A metodologia de thresholds do projeto traduz a escolha do limite em três perguntas para a
+equipe pedagógica: capacidade de atendimento, custo relativo de deixar de alertar um caso e
+efetividade da intervenção. A análise de benefício líquido (VICKERS; ELKIN, 2006) mostra que o
+modelo supera a estratégia de alertar todos os estudantes para limites entre 0,10 e 0,40.</p>
+<p>O ganho financeiro depende de dois valores que só a instituição conhece. Os cancelamentos
+evitados correspondem aos cancelamentos alcançados multiplicados pela efetividade da intervenção.
+Em um exemplo hipotético, com 1.000 matrículas, capacidade de 10% e efetividade de 20% (valor a
+medir em piloto), seriam alcançados cerca de 39 estudantes em risco e evitados cerca de 8
+cancelamentos por período, contra 18 e 4 em uma seleção aleatória. O retorno resulta da
+multiplicação desse número pela receita ou pelo custo por vaga ociosa. Nenhum valor em reais é
+apresentado, porque ele dependeria de premissas que não podem ser verificadas.</p>
+
+<h2 id="s3-5">3.5 Equidade e uso responsável</h2>
+<p>A auditoria de equidade seguiu a recomendação de comparar taxas de erro entre grupos e não
+apenas o desempenho global (BAROCAS; HARDT; NARAYANAN, 2023). Os principais resultados foram:</p>
+<ol class="al">
+<li>remover a faixa de privação socioeconômica custou apenas 0,002 de PR-AUC, diferença não
+significativa (intervalo de −0,006 a +0,001), e reduziu a diferença na taxa de falsos positivos
+entre faixas de privação de 0,103 para 0,015;</li>
+<li>o modelo subestima em 4,9 pontos percentuais o risco de estudantes com deficiência (intervalo
+de −7,2 a −2,7); como mitigação, esses estudantes continuam acompanhados pelo núcleo de
+acessibilidade independentemente do escore;</li>
+<li>a diferença de falsos positivos entre gêneros persiste (0,37 para homens e 0,23 para mulheres)
+e está registrada como limitação;</li>
+<li>o painel não exibe sexo, deficiência nem IMD e lembra que risco alto não é certeza, pois 6 em
+cada 10 estudantes da faixa alta não cancelam.</li>
+</ol>
+<p>Para uso com dados brasileiros, o projeto adota minimização, pseudonimização e revisão humana
+obrigatória, em conformidade com a Lei Geral de Proteção de Dados Pessoais (BRASIL, 2018).</p>
+
+<!-- ============================================================ 4 REPRODUÇÃO -->
+<h1 id="s4">4 Guia de reprodução e configuração</h1>
+
+<h2 id="s4-1">4.1 Pré-requisitos</h2>
+<p>São necessários:</p>
+<ol class="al">
+<li>Python 3.12 (testado na versão 3.12.10), Git e cerca de 1 GB livre em disco, pois o OULAD
+extraído ocupa aproximadamente 511 MB;</li>
+<li>Windows 10 ou 11 (PowerShell), Linux ou macOS, sem necessidade de GPU;</li>
+<li>as bibliotecas com versão fixada em <code>requirements.txt</code>, entre elas pandas 2.2.3,
+scikit-learn 1.6.1, pyarrow 18.1.0, matplotlib 3.9.4, streamlit 1.68.0 e pytest 8.3.4.</li>
+</ol>
+
+<h2 id="s4-2">4.2 Execução do painel</h2>
+<p>O painel pode ser executado em cerca de três minutos, sem baixar os dados, com os comandos do
+Quadro 3. Ele lê apenas a pasta <code>reports/dashboard/</code>, que está versionada.</p>
+<div class="blk">
+<div class="cap">Quadro 3 – Comandos para executar o painel</div>
+<pre>git clone https://github.com/asafeareas/eduguard-ia.git
+cd eduguard-ia
+py -3.12 -m venv .venv               # Linux/macOS: python3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1         # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run streamlit_app.py       # abre http://localhost:8501</pre>
+<div class="src">Fonte: elaborado pelos autores (2026).</div>
+</div>
+
+<h2 id="s4-3">4.3 Reprodução completa da mineração</h2>
+<p>A reprodução completa, a partir dos dados brutos, leva cerca de 35 minutos e segue os passos
+do Quadro 4, executados na raiz do repositório com o ambiente virtual ativado.</p>
+<div class="cap">Quadro 4 – Passos para reproduzir a mineração</div>
+<table class="qua">
+<thead><tr><th>Passo</th><th>Comando</th><th>Resultado</th><th>Tempo</th></tr></thead>
+<tr><td>1</td><td><code>python -m src.data.download uci_dropout_697</code></td><td>Dados da UCI e hash</td><td>&lt; 1 min</td></tr>
+<tr><td>2</td><td><code>python -m src.data.download oulad_349 --approved</code></td><td>OULAD (47 MB baixados)</td><td>1–3 min</td></tr>
+<tr><td>3</td><td><code>python -m src.data.inspect_oulad</code></td><td>Perfil e checagens de integridade</td><td>&lt; 1 min</td></tr>
+<tr><td>4</td><td><code>python -m src.analysis.run_phase02</code> e <code>python -m src.analysis.build_notebooks</code></td><td>Análise exploratória e notebooks executados</td><td>1 min</td></tr>
+<tr><td>5</td><td><code>python -m src.feature_engineering.build_datasets</code></td><td>Conjuntos de modelagem e manifestos</td><td>20 s</td></tr>
+<tr><td>6</td><td><code>python -m src.modeling.run_phase04</code></td><td>13 experimentos da versão 1</td><td>15 min</td></tr>
+<tr><td>7</td><td><code>python -m src.modeling.run_phase05</code></td><td>Versão 2 e análises da fase 05</td><td>15 min</td></tr>
+<tr><td>8</td><td><code>python -m src.evaluation.overfitting</code></td><td>Análise de sobreajuste e figura</td><td>1 min</td></tr>
+<tr><td>9</td><td><code>python -m src.dashboard.export</code></td><td>Modelo do painel em JSON, conferido</td><td>15 s</td></tr>
+<tr><td>10</td><td><code>python -m pytest -q</code></td><td>170 testes</td><td>1 min</td></tr>
+</table>
+<div class="src">Fonte: elaborado pelos autores (2026).</div>
+<p>A reprodução pode ser conferida de três formas: o passo 5 compara o hash SHA-256 do conteúdo
+com o manifesto versionado; o passo 6 recusa-se a treinar se o hash divergir; e, como todos os
+sorteios usam a semente 42, o PR-AUC da semana 4 deve resultar em 0,304.</p>
+
+<h2 id="s4-4">4.4 Problemas comuns</h2>
+<div class="blk">
+<div class="cap">Quadro 5 – Problemas comuns e soluções</div>
+<table class="qua">
+<tr><th>Sintoma</th><th>Causa e solução</th></tr>
+<tr><td>Erro ao carregar <code>Activate.ps1</code></td><td>Política do PowerShell: executar <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td></tr>
+<tr><td><code>content hash differs from manifest</code></td><td>Conjunto processado desatualizado: repetir o passo 5</td></tr>
+<tr><td>Porta 8501 ocupada</td><td>Executar <code>streamlit run streamlit_app.py --server.port 8502</code></td></tr>
+<tr><td>Testes com dados reais ignorados (<i>skipped</i>)</td><td>Esperado em um clone sem o OULAD; executar os passos 2 a 7</td></tr>
+</table>
+<div class="src">Fonte: elaborado pelos autores (2026).</div>
+</div>
+
+<!-- ============================================================ 5 TESTES -->
+<h1 id="s5">5 Metodologia e resultados dos testes</h1>
+
+<h2 id="s5-1">5.1 Estratégia de testes</h2>
+<p>Os testes foram organizados em três níveis. Os testes de unidade usam dados sintéticos
+pequenos com resposta conhecida. Os testes de propriedade verificam invariantes, por exemplo, que
+inserir eventos depois do corte não altera nenhum atributo. Os testes de integração usam os dados
+reais e os artefatos gerados, conferindo hashes, contagens e a equivalência entre modelos. O painel
+tem ainda testes de fumaça que renderizam cada tela com <code>streamlit.testing.v1.AppTest</code>.</p>
+
+<h2 id="s5-2">5.2 Resultado da execução</h2>
+<p>A execução de <code>python -m pytest -q</code> em 4 de dezembro de 2026, com Python 3.12.10 no
+Windows 11, terminou com 170 testes aprovados em 63 segundos. Os 14 avisos emitidos são
+<i>DeprecationWarning</i> internos das bibliotecas matplotlib e pyparsing e não afetam os
+resultados. A Tabela 6 distribui os testes por arquivo.</p>
+<div class="blk">
+<div class="cap">Tabela 6 – Testes automatizados por arquivo</div>
+<table class="tab">
+<tr><th>Arquivo</th><th class="n">Funções</th><th>O que garante</th></tr>
+<tr><td><code>test_phase01.py</code></td><td class="n">10</td><td>estrutura do repositório, bloqueio de dados e segredos no Git, extração segura e checksum</td></tr>
+<tr><td><code>test_phase02.py</code></td><td class="n">18</td><td>cálculo do corte, agregação que ignora o futuro, população elegível e integridade das chaves</td></tr>
+<tr><td><code>test_phase03.py</code> e <code>test_phase03_docs.py</code></td><td class="n">22</td><td>catálogo de atributos, invariância temporal, independência do desfecho e reprodutibilidade</td></tr>
+<tr><td><code>test_phase04.py</code></td><td class="n">17</td><td>divisão por estudante, preditores sem identificadores nem atributos sensíveis, imputação só no treino, métricas e determinismo</td></tr>
+<tr><td><code>test_phase05.py</code></td><td class="n">12</td><td>versão 2 sem IMD, contagens da divisão, contrato de dados, PSI e avaliação externa sem reajuste</td></tr>
+<tr><td><code>test_phase06.py</code></td><td class="n">13</td><td>modelo em JSON igual ao do scikit-learn, decomposição do logit, simulador e renderização das telas</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>92</b></td><td>expandidas em 170 casos por parametrização</td></tr>
+</table>
+<div class="src">Fonte: elaborada pelos autores (2026).</div>
+</div>
+
+<h2 id="s5-3">5.3 Cenários de teste e mitigação de falhas</h2>
+<p>O Quadro 6 relaciona cada falha considerada ao cenário que a verifica e ao teste que serve de
+evidência.</p>
+<div class="cap">Quadro 6 – Falhas consideradas, cenários de teste e evidências</div>
+<table class="qua">
+<colgroup><col style="width:26%"><col style="width:32%"><col style="width:42%"></colgroup>
+<thead><tr><th>Falha possível</th><th>Cenário de teste</th><th>Evidência</th></tr></thead>
+<tr><td>Uso de cliques ou notas posteriores ao corte</td><td>Inserir eventos artificiais depois do dia 27 e recalcular os atributos</td><td><code>test_temporal_invariance_to_post_cutoff_events</code> e <code>test_oulad_real_snapshot_never_uses_future</code>: atributos idênticos</td></tr>
+<tr><td>Mesmo estudante no treino e no teste</td><td>Interseção de identificadores entre as cinco partições, nos dados reais</td><td><code>test_real_split_is_by_student_and_counts_reconcile</code>: nenhum compartilhado; 11.686 = 7.011 + 2.337 + 2.338</td></tr>
+<tr><td>Rótulos do teste influenciando o aprendizado</td><td>Embaralhar o alvo de 2014 e retreinar</td><td><code>test_test_labels_never_influence_learning</code>: modelo, calibrador e threshold inalterados</td></tr>
+<tr><td>Atributo sensível no modelo</td><td>Inspecionar a lista final de preditores</td><td><code>test_v2_predictor_set_excludes_imd_gender_disability</code></td></tr>
+<tr><td>Imputação ou padronização aprendidas no teste</td><td>Alterar valores do teste e conferir as medianas do pipeline</td><td><code>test_imputation_fitted_on_train_only</code></td></tr>
+<tr><td>Disciplina nova quebrando a previsão</td><td>Prever com código de disciplina inexistente no treino</td><td><code>test_unknown_category_does_not_break</code></td></tr>
+<tr><td>Painel diferente do modelo validado</td><td>Comparar as 14.185 probabilidades do JSON com as salvas na fase 05</td><td><code>test_matches_saved_phase05_predictions</code> e <code>test_matches_sklearn_pipeline</code></td></tr>
+<tr><td>Explicação inconsistente</td><td>Somar as contribuições por fator</td><td><code>test_contributions_decompose_logit</code>: soma igual ao logit menos o de referência</td></tr>
+<tr><td>Simulador distorcendo a previsão</td><td>Simular sem alterar controles; simular a entrega da 1ª avaliação</td><td><code>test_untouched_simulation_reproduces_prediction</code> e <code>test_submitting_first_assessment_lowers_risk_on_average</code></td></tr>
+<tr><td>Tela quebrada na apresentação</td><td>Renderizar as 22 telas sem navegador</td><td><code>test_slide_renders_without_exception</code></td></tr>
+<tr><td>Resultado não reprodutível</td><td>Executar o mesmo experimento duas vezes</td><td><code>test_experiment_is_deterministic</code></td></tr>
+<tr><td>Dados de origem corrompidos</td><td>Recalcular o SHA-256 dos arquivos brutos</td><td><code>test_raw_files_unchanged_since_download</code></td></tr>
+</table>
+<div class="src">Fonte: elaborado pelos autores (2026).</div>
+
+<h2 id="s5-4">5.4 Homologação do produto</h2>
+<p>O roteiro da demonstração foi executado no painel em funcionamento local, e cada número
+exibido foi conferido com os relatórios:</p>
+<ol class="al">
+<li>no painel da turma (Figura 5), as faixas somam 1.294, 6.209 e 6.682 estudantes, com
+cancelamento observado de 40%, 21% e 11%, iguais ao arquivo <code>summary.json</code>; com
+capacidade de 10%, o painel mostra 1.418 estudantes acompanhados e 554 cancelamentos alcançados
+(precisão de 39,1% e recall de 21,6%);</li>
+<li>na ficha do estudante (Figura 6), o estudante de maior risco (586506, disciplina FFF) tem
+probabilidade de 65,5%, 3,8 vezes a referência, e o fator dominante é a entrega de avaliações
+(+23,9 pontos percentuais);</li>
+<li>no simulador, sem alterar os controles, a previsão é idêntica à real; ao marcar a entrega da
+1ª avaliação, definir quatro semanas com atividade e zerar os dias sem acesso, o risco cai para
+29,6%, na faixa moderada, e o painel avisa que se trata de associação e não de causa.</li>
+</ol>
+<div class="ill">
+<div class="cap">Figura 5 – Painel da turma com a coorte de teste de 2014</div>
+<img src="img/demo_turma.png" style="width:84%">
+<div class="src">Fonte: elaborada pelos autores (2026), captura do painel EduGuard IA.</div>
+</div>
+<div class="ill">
+<div class="cap">Figura 6 – Ficha do estudante com fatores e ações sugeridas</div>
+<img src="img/demo_aluno.png" style="width:84%">
+<div class="src">Fonte: elaborada pelos autores (2026), captura do painel EduGuard IA.</div>
+</div>
+
+<h2 id="s5-5">5.5 Grau de prontidão e maturidade</h2>
+<p>O Quadro 7 resume a prontidão de cada dimensão do produto.</p>
+<div class="blk">
+<div class="cap">Quadro 7 – Grau de prontidão por dimensão</div>
+<table class="qua">
+<tr><th>Dimensão</th><th>Situação</th><th>Prontidão</th></tr>
+<tr><td>Pipeline de dados e atributos</td><td>Automatizado, versionado por hash e testado contra vazamento</td><td>Alta</td></tr>
+<tr><td>Modelo</td><td>Validado no ano seguinte, calibrado e sem sobreajuste relevante; sinal modesto (ROC-AUC 0,665)</td><td>Média</td></tr>
+<tr><td>Explicabilidade e interface</td><td>Ficha por estudante, sete fatores, ações sugeridas e simulador</td><td>Alta</td></tr>
+<tr><td>Validação no contexto brasileiro</td><td>Protocolo e contrato de dados prontos; dados da UFRN não autorizados; só 1 de 46 preditores tem equivalente direto</td><td>Baixa</td></tr>
+<tr><td>Integração com API e aplicativo</td><td>Fora do escopo; prevista com FastAPI</td><td>Não iniciada</td></tr>
+<tr><td>Governança</td><td>Diretrizes da LGPD e revisão humana obrigatória; relatório de impacto pendente</td><td>Média</td></tr>
+</table>
+<div class="src">Fonte: elaborado pelos autores (2026).</div>
+</div>
+<p>Na escala de maturidade tecnológica (TRL), o produto está entre os níveis 4 e 5: foi validado
+com dados reais históricos, em ambiente de laboratório. Ele está pronto para um piloto
+supervisionado depois da validação com dados da instituição parceira, mas não para decisões
+automatizadas.</p>
+
+<!-- ============================================================ 6 RASTREABILIDADE -->
+<h1 id="s6">6 Rastreabilidade e autoria</h1>
+
+<h2 id="s6-1">6.1 Rastreabilidade</h2>
+<p>A rastreabilidade do trabalho é garantida pelos seguintes registros:</p>
+<ol class="al">
+<li>o histórico do Git, com 46 commits entre 5 de novembro e 1º de dezembro de 2026, um por etapa,
+e uma branch com merge para cada fase;</li>
+<li>a proveniência de cada resultado: cada arquivo <code>results.json</code> registra o hash do
+conjunto de dados, o commit do código, a semente, as versões das bibliotecas, a auditoria da
+divisão e os hiperparâmetros escolhidos (no modelo principal, código <code>e3ded28</code> e
+scikit-learn 1.6.1);</li>
+<li>o registro das decisões em <code>docs/TECHNICAL_DECISIONS.md</code>, entre elas a forma de
+divisão (Q15), o tratamento de atributos sensíveis (Q16), a remoção do IMD (Q17) e a adoção do
+modelo versão 2 como principal (TD-42);</li>
+<li>os 26 documentos da pasta <code>docs/</code>, que cobrem dicionário de dados, auditoria de
+vazamento, metodologia, avaliação, equidade, thresholds, protocolo brasileiro e LGPD.</li>
+</ol>
+
+<h2 id="s6-2">6.2 Autoria</h2>
+<p class="ph">[Os integrantes devem descrever aqui, com as próprias palavras, quem conduziu cada
+fase e quais decisões foram tomadas pela equipe, por exemplo: a escolha do OULAD diante da falta
+de autorização da UFRN, a adoção da semana 4 como corte, a remoção do IMD e a escolha da regressão
+logística.]</p>
+
+<!-- ============================================================ 7 CONSIDERAÇÕES FINAIS -->
+<h1 id="s7">7 Considerações finais</h1>
+<p>O EduGuard IA mostrou que os registros das quatro primeiras semanas permitem priorizar o
+acompanhamento de estudantes com risco de cancelamento enquanto ainda há tempo para agir. Com a
+mesma capacidade de atendimento, a lista gerada pelo modelo encontra cerca de duas vezes mais
+estudantes em risco do que uma seleção aleatória, e cada alerta vem acompanhado dos fatores que o
+justificam.</p>
+<p>O desempenho absoluto é modesto, e o modelo foi treinado com dados de educação a distância do
+Reino Unido. Por isso, os próximos passos são a validação com dados de uma instituição brasileira,
+segundo o protocolo já preparado, um piloto de um semestre com revisão humana de todos os alertas,
+para medir a efetividade das intervenções, e a integração com o aplicativo EduGuard por meio de uma
+API.</p>
+
+<!-- ============================================================ REFERÊNCIAS (NBR 6023) -->
+<h1 id="ref" class="c">Referências</h1>
+<div class="refs">
+<p>BAROCAS, Solon; HARDT, Moritz; NARAYANAN, Arvind. <b>Fairness and machine learning</b>: limitations and opportunities. Cambridge, MA: MIT Press, 2023.</p>
+<p>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). <b>Diário Oficial da União</b>: seção 1, Brasília, DF, 15 ago. 2018.</p>
+<p>CHAPMAN, Pete <i>et al.</i> <b>CRISP-DM 1.0</b>: step-by-step data mining guide. [<i>S. l.</i>]: SPSS, 2000.</p>
+<p>EFRON, Bradley; TIBSHIRANI, Robert J. <b>An introduction to the bootstrap</b>. New York: Chapman &amp; Hall, 1993.</p>
+<p>FRIEDMAN, Jerome H. Greedy function approximation: a gradient boosting machine. <b>The Annals of Statistics</b>, [<i>s. l.</i>], v. 29, n. 5, p. 1189-1232, 2001.</p>
+<p>HOSMER, David W.; LEMESHOW, Stanley; STURDIVANT, Rodney X. <b>Applied logistic regression</b>. 3. ed. Hoboken: Wiley, 2013.</p>
+<p>KAUFMAN, Shachar <i>et al.</i> Leakage in data mining: formulation, detection, and avoidance. <b>ACM Transactions on Knowledge Discovery from Data</b>, New York, v. 6, n. 4, p. 1-21, 2012.</p>
+<p>KE, Guolin <i>et al.</i> LightGBM: a highly efficient gradient boosting decision tree. <i>In</i>: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 31., 2017, Long Beach. <b>Advances in Neural Information Processing Systems 30</b>. Red Hook: Curran Associates, 2017. p. 3146-3154.</p>
+<p>KUZILEK, Jakub; HLOSTA, Martin; ZDRAHAL, Zdenek. Open University Learning Analytics dataset. <b>Scientific Data</b>, London, v. 4, 170171, 2017. DOI: 10.1038/sdata.2017.171. Disponível em: https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset. Acesso em: 5 nov. 2026.</p>
+<p>NICULESCU-MIZIL, Alexandru; CARUANA, Rich. Predicting good probabilities with supervised learning. <i>In</i>: INTERNATIONAL CONFERENCE ON MACHINE LEARNING, 22., 2005, Bonn. <b>Proceedings</b> [...]. New York: ACM, 2005. p. 625-632.</p>
+<p>PEDREGOSA, Fabian <i>et al.</i> Scikit-learn: machine learning in Python. <b>Journal of Machine Learning Research</b>, [<i>s. l.</i>], v. 12, p. 2825-2830, 2011.</p>
+<p>REALINHO, Valentim <i>et al.</i> <b>Predict students' dropout and academic success</b>. [<i>S. l.</i>]: UCI Machine Learning Repository, 2021. DOI: 10.24432/C5MC89. Disponível em: https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success. Acesso em: 5 nov. 2026.</p>
+<p>SAITO, Takaya; REHMSMEIER, Marc. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <b>PLoS ONE</b>, San Francisco, v. 10, n. 3, e0118432, 2015.</p>
+<p>TINTO, Vincent. Dropout from higher education: a theoretical synthesis of recent research. <b>Review of Educational Research</b>, Washington, v. 45, n. 1, p. 89-125, 1975.</p>
+<p>VICKERS, Andrew J.; ELKIN, Elena B. Decision curve analysis: a novel method for evaluating prediction models. <b>Medical Decision Making</b>, [<i>s. l.</i>], v. 26, n. 6, p. 565-574, 2006.</p>
+</div>
+
+</body>
+</html>

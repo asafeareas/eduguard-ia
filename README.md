@@ -68,6 +68,22 @@ O modelo só pode aprender com informações que **existiriam no momento da prev
 - ✅ Explicação por fator conceitual (os indicadores são correlacionados) e ações sugeridas
 - ✅ Roda a partir de um clone limpo, sem baixar o OULAD. Detalhes em [docs/DASHBOARD.md](docs/DASHBOARD.md)
 
+## Entrega do Bloco 3 (Mineração de Dados)
+
+Em [`entrega_bloco3/`](entrega_bloco3/):
+
+- `EduGuard_IA_Slides_Pitch_Bloco3.pdf`: pitch comercial e demonstração (13 slides)
+- `EduGuard_IA_Documentacao_Tecnica_Bloco3.pdf`: arquitetura, resultados, reprodução, testes e referências
+- fontes HTML dos dois PDFs, capturas do painel (`img/`) e `tools/cdp_shot.py`, que gera as capturas e os PDFs com o Edge
+- a documentação segue a ABNT (NBR 14724, 6023, 6024, 6027, 6028 e 10520); o PDF, com sumário paginado,
+  é gerado por `python entrega_bloco3/tools/build_abnt.py` (requer `pip install pypdfium2`)
+
+Análise de overfitting (treino × validação × calibração × teste) feita para este bloco:
+
+```bash
+python -m src.evaluation.overfitting    # reports/bloco3/overfitting.json + lr_complexity_week04.png
+```
+
 ## Painel (demonstração)
 
 ```powershell
